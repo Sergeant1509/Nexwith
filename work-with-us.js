@@ -110,6 +110,7 @@ form?.addEventListener("submit", async event => {
     city: values.city.trim(),
     education: values.education.trim(),
     role: values.role,
+    roleKey: values.role.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     workMode: "Remote",
     duration: "3 months",
     compensation: "Performance-based incentives",
@@ -127,9 +128,11 @@ form?.addEventListener("submit", async event => {
   if (note) note.textContent = "Submitting your application securely…";
 
   try {
-    // One application per email address: the normalized email is the document ID.
-    // Firestore rules must allow create only when the ID matches the submitted email.
-    await setDoc(doc(db, "applications", application.email), application);
+    // One application per email address AND position. This allows a candidate
+    // to apply for a different opening while preventing duplicate submissions
+    // for the same opening. The legacy email-only record is checked by rules.
+    const applicationId = `${application.email}__${application.roleKey}`;
+    await setDoc(doc(db, "applications", applicationId), application);
     const applicantName = application.name;
     form.reset();
     if (note) note.textContent = "Application submitted successfully. The Nexwith team will review your details.";
@@ -141,9 +144,9 @@ form?.addEventListener("submit", async event => {
     if (error?.code === "permission-denied") {
       showIssuePopup({
         eyebrow: "NEXWITH / APPLICATION CHECK",
-        title: "Already made your move?",
-        message: "This email may already have an application, or submission permissions are not active.",
-        detail: "Applications are limited to one per email address. If this is your first attempt, contact nexwith@gmail.com so the team can check the submission permissions.",
+        title: "Application already received",
+        message: "An application with this email may already exist for this position.",
+        detail: "You can apply for a different Nexwith position using the same email address. If you believe this is an error, contact nexwith@gmail.com.",
         icon: "↗"
       });
     } else {
