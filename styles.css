@@ -999,3 +999,101 @@ html{scroll-padding-top:106px}
 .price-link [data-lucide],.opp-link [data-lucide],.nav-contact [data-lucide],.btn [data-lucide],.mobile-contact [data-lucide],.resume-drive-btn [data-lucide]{width:15px;height:15px}
 .contact-links a b [data-lucide],.contact-links a b svg{width:15px;height:15px}
 .menu-toggle [data-lucide]{width:20px;height:20px}
+
+
+/* NEXWITH DESIGN REFINEMENT — compact, restrained, content-first */
+:root{
+  --ink:#172235;--ink-2:#344258;--blue:#245b91;--blue-2:#477aa9;
+  --paper:#f7f7f4;--white:#fff;--muted:#687487;--line:#e1e4e6;
+  --gold:#c6a66b;--radius:8px;--shadow:0 8px 24px rgba(17,29,50,.06);
+}
+html{scroll-padding-top:78px}
+body{background:var(--paper);font-size:14px;line-height:1.5}
+.shell{width:min(1160px,calc(100% - 48px))}
+.header{height:70px;background:rgba(247,247,244,.97);backdrop-filter:none;border-bottom:1px solid var(--line)}
+.logo{width:178px}
+.nav{gap:24px}
+.nav>a:not(.nav-contact){font-size:12px}
+.nav-contact{padding:10px 14px;border-radius:4px}
+.section{padding:64px 0}
+.section-head{gap:28px;margin-bottom:26px}
+.section-head h2,.faq h2,.contact h2{letter-spacing:-.045em}
+.section-intro{max-width:390px;font-size:13px;line-height:1.6;padding-left:12px}
+.hero{padding-top:54px}
+.hero-layout{gap:44px;min-height:490px}
+.hero h1{font-size:clamp(42px,5vw,64px);line-height:1.02;margin:16px 0}
+.hero-description{font-size:15px;line-height:1.65;max-width:490px}
+.hero-proof{padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;font-size:11px}
+.hero-visual{min-height:390px}
+.hero-bottom{padding:12px 0}
+.service-list{border-top:1px solid var(--line)}
+.service-item{padding:22px 12px;min-height:0;border-bottom:1px solid var(--line)}
+.service-body h3{font-size:19px}
+.service-body p{font-size:13px;max-width:590px}
+.chips{margin-top:10px}
+.pricing-block{margin-top:26px}
+.pricing-label{padding-bottom:10px}
+.price-grid{gap:14px}
+.price-card{padding:22px;border-radius:7px;box-shadow:none}
+.price-card:hover{transform:translateY(-2px)}
+.price-card h4{font-size:20px}
+.price-card ul{gap:8px}
+.price-featured{animation:none}
+.pricing-foot{margin-top:18px}
+.custom-scope{margin-top:16px}
+.steps{gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.steps article{padding:20px;border-right:1px solid var(--line)}
+.steps article:last-child{border-right:0}
+.steps article:after{display:none}
+.steps h3{margin:12px 0 6px}
+.closing-band{padding:54px 0}
+.closing-stamp{display:none}
+.closing-inner{position:relative}
+.faq-layout{gap:48px}
+.faq-list details{padding:15px 0}
+.contact-layout{gap:44px}
+.lead-form{padding:24px;border-radius:7px;box-shadow:none}
+.footer{padding-top:30px}
+.footer:before{display:none}
+.footer-main{padding-bottom:22px}
+.footer-bottom{padding:14px 0}
+.reveal,.reveal.is-visible{filter:none;transform:none;transition:opacity .25s ease}
+.hero .overline,.hero h1,.hero-description,.hero-actions,.hero-proof,.hero-visual{animation:none!important}
+.hero h1 em{background:none;animation:none}
+.hero:before,.hero:after,.closing-band:after{display:none}
+.hero-proof{width:auto}
+.section-intro{border-left:1px solid var(--gold)}
+.price-featured{border:1px solid var(--line);background:#fff}
+.price-featured>*{z-index:auto}
+.price-featured .plan-symbol{background:#f1f3f5;color:var(--ink)}
+@media(max-width:900px){
+  .section{padding:52px 0}
+  .hero{padding-top:38px}
+  .hero-layout{min-height:0;gap:24px}
+  .hero-visual{min-height:350px}
+}
+@media(max-width:760px){
+  .shell{width:calc(100% - 36px)}
+  .header{height:64px}
+  .logo{width:158px}
+  .section{padding:44px 0}
+  .hero{padding-top:34px}
+  .hero-layout{gap:12px}
+  .hero h1{font-size:clamp(38px,10vw,52px)}
+  .hero-visual{min-height:300px}
+  .hero-bottom{font-size:9px}
+  .service-item{grid-template-columns:28px 1fr 20px;padding:18px 0}
+  .service-body h3{font-size:17px}
+  .price-card{padding:19px}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps article{border-bottom:1px solid var(--line);padding:16px}
+  .steps article:nth-child(2){border-right:0}
+  .steps article:nth-child(n+3){border-bottom:0}
+  .closing-band{padding:42px 0}
+  .faq-layout,.contact-layout{gap:28px}
+  .lead-form{padding:19px}
+  .footer-main{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
