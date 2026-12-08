@@ -265,3 +265,17 @@ html{scroll-padding-top:106px}
 
 .art-card-icon [data-lucide],.art-card-icon svg,.opp-icon [data-lucide],.opp-icon svg{width:18px;height:18px}
 .resume-drive-btn [data-lucide]{width:14px;height:14px}
+
+
+/* Compact, grounded careers layout */
+.ww-hero{background:#f6f5f1}
+.ww-hero-grid{min-height:0;padding-top:54px;padding-bottom:58px;gap:38px}
+.ww-hero-copy .eyebrow{margin-top:12px}
+.ww-hero h1,.ww-apply h2{font-size:clamp(42px,5.4vw,68px);letter-spacing:-.055em;line-height:1.02}
+.ww-lede{font-size:15px;line-height:1.65}
+.ww-hero-art{height:390px;border-radius:8px;box-shadow:0 10px 26px rgba(23,34,53,.06)}
+.ww-hero-art:before,.ww-hero-art:after{opacity:.55}
+.ww-apply{padding:54px 0}
+.ww-apply h2{margin:10px 0 16px}
+@media(max-width:900px){.ww-hero-grid{padding:42px 0;gap:24px}.ww-hero-art{height:330px}}
+@media(max-width:760px){.ww-hero-grid{padding:34px 0;gap:18px}.ww-hero h1,.ww-apply h2{font-size:42px}.ww-hero-art{height:280px}.ww-apply{padding:40px 0}}
