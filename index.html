@@ -1214,6 +1214,23 @@ body{background:var(--paper);color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* FIX: featured plan price must remain legible after gradient-text rules */
+.price-featured .price strong,
+.price-featured .price strong *{
+  background:none!important;
+  background-image:none!important;
+  color:#172235!important;
+  -webkit-text-fill-color:#172235!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+}
+.price-featured .price{
+  color:#172235!important;
+  opacity:1!important;
+}
+
   </style>
 </head>
 <body><header class="header" id="top">
