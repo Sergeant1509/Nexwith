@@ -115,6 +115,60 @@
     @media(prefers-reduced-motion:reduce){.wizard-stage,.wizard-progress span{animation:none;transition:none}}
 
     @media(prefers-reduced-motion:reduce){.feature-card{transition:none}}
+
+    /* Product page: tighter layout, less decoration */
+    .product-hero{padding:58px 0 42px;background:#f7f7f4}
+    .product-hero-grid{gap:36px}
+    .product-hero h1{font-size:clamp(40px,5vw,62px);margin:14px 0}
+    .product-lead{font-size:15px;line-height:1.6}
+    .product-actions{margin-top:20px}
+    .product-proof{margin-top:20px;gap:14px}
+    .product-visual{min-height:360px}
+    .ops-window{border-radius:8px;box-shadow:0 12px 30px rgba(17,29,50,.08);transform:none}
+    .float-tag{border-radius:6px;box-shadow:0 5px 14px rgba(17,29,50,.07)}
+    .tag-menu{left:0;top:36px}.tag-orders{right:0;bottom:32px}
+    .product-section{padding:54px 0}
+    .product-section-head{margin-bottom:24px;gap:24px}
+    .product-section-head>p{font-size:13px;line-height:1.6}
+    .product-section h2{font-size:clamp(30px,3.5vw,42px)}
+    .feature-grid{gap:10px}
+    .feature-card{padding:18px;min-height:0;border-radius:7px;box-shadow:none}
+    .feature-card:hover{transform:none;box-shadow:none}
+    .feature-icon{width:32px;height:32px;border-radius:5px;font-size:13px}
+    .feature-card h3{font-size:16px;margin:12px 0 5px}
+    .feature-card p{font-size:12px;line-height:1.55}
+    .flow-grid{border-radius:7px}
+    .flow-step{padding:18px;min-height:0}
+    .flow-step h3{margin:12px 0 5px}
+    .outcomes{gap:42px}
+    .outcome{padding:14px}
+    .product-cta{padding:48px 0}
+    .enquiry-section{padding:48px 0}
+    .enquiry-intro{margin-bottom:20px}
+    .enquiry-card{border-radius:8px;padding:24px;box-shadow:none}
+    .wizard-progress{margin:10px 0 22px}
+    .wizard-options{gap:8px}
+    .wizard-option{border-radius:5px;padding:13px}
+    @media(max-width:900px){
+      .product-hero{padding:44px 0 30px}
+      .product-visual{min-height:320px}
+      .product-section{padding:44px 0}
+      .outcomes{gap:22px}
+    }
+    @media(max-width:600px){
+      .product-hero{padding:36px 0 24px}
+      .product-hero-grid{gap:4px}
+      .product-hero h1{font-size:40px}
+      .product-visual{min-height:290px;margin:0}
+      .product-section{padding:38px 0}
+      .product-section-head{margin-bottom:18px}
+      .feature-grid{gap:8px}
+      .feature-card{padding:16px}
+      .flow-step{padding:15px}
+      .enquiry-section{padding:38px 0}
+      .enquiry-card{padding:18px}
+    }
+
   </style>
 </head>
 <body class="product-page">
