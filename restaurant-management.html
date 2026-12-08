@@ -76,6 +76,44 @@
     .product-note{font-size:11px;color:#778397;margin-top:20px;line-height:1.7}
     @media(max-width:900px){.product-hero-grid,.outcomes{grid-template-columns:1fr;gap:28px}.product-visual{min-height:390px}.feature-grid{grid-template-columns:repeat(2,1fr)}.flow-grid{grid-template-columns:repeat(2,1fr)}.flow-step:nth-child(2){border-right:0}.flow-step:nth-child(-n+2){border-bottom:1px solid #e0e5eb}}
     @media(max-width:600px){.product-hero{padding:66px 0 48px}.product-hero-grid{gap:12px}.product-hero h1{font-size:43px}.product-lead{font-size:15px}.product-visual{min-height:340px;margin:0 -8px}.ops-body{padding:14px}.ops-stat{padding:9px}.ops-stat b{font-size:16px}.float-tag{font-size:9px;padding:9px 11px}.tag-menu{left:0;top:20px}.tag-orders{right:0;bottom:20px}.product-section{padding:64px 0}.product-section-head{display:block}.product-section-head>p{margin-top:18px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0}.flow-grid{grid-template-columns:1fr}.flow-step{min-height:0;border-right:0;border-bottom:1px solid #e0e5eb!important}.flow-step:last-child{border-bottom:0!important}.outcome-list{grid-template-columns:1fr 1fr}.product-cta-inner{display:block}.product-cta .btn{margin-top:24px}.product-proof{gap:12px}.ops-orders-head,.ops-order{font-size:9px;padding:10px}}
+
+    .enquiry-section{background:#111d32;padding:78px 0 86px}
+    .enquiry-intro{max-width:650px;margin-bottom:30px}
+    .enquiry-intro h2{font:600 clamp(34px,4vw,50px)/1.08 var(--font-head);letter-spacing:-.04em;margin:12px 0}
+    .enquiry-intro h2 span{color:#8db9f1}
+    .enquiry-intro>p:last-child{color:#b9c4d3;line-height:1.7;margin:0}
+    .enquiry-card{max-width:760px;background:#fff;color:#111d32;border-radius:14px;padding:30px 34px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+    .wizard-top{display:flex;justify-content:space-between;gap:12px;color:#718096;font-size:10px;font-weight:700;letter-spacing:.12em}
+    .wizard-progress{height:4px;background:#e9eef4;border-radius:10px;margin:12px 0 30px;overflow:hidden}
+    .wizard-progress span{display:block;width:20%;height:100%;background:#1768d2;border-radius:10px;transition:width .35s ease}
+    .wizard-question h3,.wizard-contact h3,.wizard-success h3{font:600 clamp(23px,3vw,30px)/1.2 var(--font-head);letter-spacing:-.025em;margin:0 0 8px}
+    .wizard-question>p,.wizard-contact>p,.wizard-success>p{color:#748094;font-size:13px;margin:0 0 22px;line-height:1.6}
+    .wizard-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .wizard-option{border:1px solid #dfe5ed;border-radius:8px;background:#fff;color:#26354a;padding:16px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 13px var(--font-body);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+    .wizard-option span{color:#1768d2;font-size:16px}
+    .wizard-option:hover,.wizard-option:focus-visible{border-color:#1768d2;background:#f2f7fd;transform:translateY(-1px);outline:none}
+    .wizard-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px;padding-top:18px;border-top:1px solid #edf0f4}
+    .wizard-footer>span{font-size:9px;letter-spacing:.1em;color:#8792a2;text-align:right}
+    .wizard-back{border:0;background:none;padding:8px 0;color:#1768d2;font:700 12px var(--font-body);cursor:pointer}
+    .wizard-back:disabled{opacity:.3;cursor:not-allowed}
+    .wizard-contact[hidden],.wizard-success[hidden]{display:none}
+    .wizard-contact .wizard-top{margin-bottom:26px}
+    .wizard-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .wizard-fields label{display:grid;gap:7px;color:#344258;font-size:11px;font-weight:700}
+    .wizard-fields label span{color:#8b96a5;font-weight:400}
+    .wizard-fields input{width:100%;min-width:0;border:1px solid #dfe5ed;border-radius:7px;padding:13px 12px;background:#fff;color:#17243a;font:400 13px var(--font-body);outline:none}
+    .wizard-fields input:focus{border-color:#1768d2;box-shadow:0 0 0 3px rgba(23,104,210,.1)}
+    .wizard-wide{grid-column:1/-1}
+    .wizard-submit{margin-top:22px;border:0;cursor:pointer}
+    .wizard-privacy{font-size:10px;color:#8792a2;margin:12px 0 0}
+    .wizard-success{text-align:center;padding:24px 8px 10px}
+    .wizard-success-mark{width:48px;height:48px;border-radius:50%;background:#e8f5ed;color:#23875c;display:grid;place-items:center;font-size:24px;margin:0 auto 18px}
+    .wizard-success .btn{display:inline-flex;margin-top:10px}
+    .wizard-stage{animation:wizardIn .28s ease both}
+    @keyframes wizardIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+    @media(max-width:600px){.enquiry-section{padding:60px 0}.enquiry-card{padding:22px 18px}.wizard-options{grid-template-columns:1fr}.wizard-option{padding:15px}.wizard-fields{grid-template-columns:1fr}.wizard-wide{grid-column:auto}.wizard-footer>span{max-width:190px;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){.wizard-stage,.wizard-progress span{animation:none;transition:none}}
+
     @media(prefers-reduced-motion:reduce){.feature-card{transition:none}}
   </style>
 </head>
@@ -182,10 +220,53 @@
     </div>
   </section>
 
-  <section class="product-cta" id="product-enquiry">
-    <div class="shell product-cta-inner">
-      <div><p class="product-eyebrow">04 / LET'S MAP YOUR WORKFLOW</p><h2>Your restaurant has its own rhythm.<br>Its software should too.</h2><p>Tell us how your restaurant currently handles menus, tables and orders. Nexwith will help define a practical digital setup around those needs.</p></div>
-      <a class="btn btn-light" href="mailto:nexwith@gmail.com?subject=Restaurant%20Management%20System%20Enquiry">Request a discussion <span>↗</span></a>
+  <section class="product-cta enquiry-section" id="product-enquiry">
+    <div class="shell">
+      <div class="enquiry-intro">
+        <p class="product-eyebrow">04 / RESTAURANT SETUP ENQUIRY</p>
+        <h2>Let's understand<br>your <span>restaurant.</span></h2>
+        <p>Answer a few quick questions. Tap an option to continue — it takes less than a minute.</p>
+      </div>
+      <div class="enquiry-card" id="restaurant-enquiry">
+        <div class="wizard-top"><span id="wizard-step-label">QUESTION 1 OF 5</span><span id="wizard-percent">20%</span></div>
+        <div class="wizard-progress"><span id="wizard-progress-fill"></span></div>
+        <div class="wizard-stage" id="wizard-stage" aria-live="polite">
+          <div class="wizard-question">
+            <h3>What type of food business do you run?</h3>
+            <p>Choose the closest match.</p>
+            <div class="wizard-options">
+              <button type="button" class="wizard-option" data-answer="Restaurant">Restaurant <span>↗</span></button>
+              <button type="button" class="wizard-option" data-answer="Café or coffee shop">Café or coffee shop <span>↗</span></button>
+              <button type="button" class="wizard-option" data-answer="Dhaba or casual dining">Dhaba or casual dining <span>↗</span></button>
+              <button type="button" class="wizard-option" data-answer="Cloud kitchen or takeaway">Cloud kitchen or takeaway <span>↗</span></button>
+              <button type="button" class="wizard-option" data-answer="Other food business">Other food business <span>↗</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="wizard-footer"><button type="button" class="wizard-back" id="wizard-back" disabled>← Back</button><span>YOUR ANSWERS HELP US PLAN THE RIGHT SETUP</span></div>
+        <div class="wizard-contact" id="wizard-contact" hidden>
+          <div class="wizard-top"><span>FINAL STEP</span><span>CONTACT DETAILS</span></div>
+          <h3>Where should we reach you?</h3>
+          <p>We'll review your requirements and get in touch.</p>
+          <form id="restaurant-lead-form">
+            <div class="wizard-fields">
+              <label>Your name<input name="name" autocomplete="name" placeholder="Full name" required></label>
+              <label>Restaurant / business name<input name="business" placeholder="Business name" required></label>
+              <label>Phone / WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91" required pattern="[0-9+()\\s-]{8,18}"></label>
+              <label>Email address <span>(optional)</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+              <label class="wizard-wide">City<input name="city" placeholder="e.g. Lucknow" required></label>
+            </div>
+            <button class="btn btn-light wizard-submit" type="submit">Send my enquiry <span>↗</span></button>
+            <p class="wizard-privacy">Your answers will be shared with Nexwith to respond to this enquiry.</p>
+          </form>
+        </div>
+        <div class="wizard-success" id="wizard-success" hidden>
+          <div class="wizard-success-mark">✓</div>
+          <h3>Your enquiry is ready.</h3>
+          <p>Your email app should open with the answers you provided. Send the prepared email to complete your enquiry.</p>
+          <a class="btn btn-light" href="mailto:nexwith@gmail.com">Email Nexwith <span>↗</span></a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +291,91 @@
     nav.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open');
   }));
 })();
+
+  const questions = [
+    { title: "What type of food business do you run?", hint: "Choose the closest match.", answers: ["Restaurant","Café or coffee shop","Dhaba or casual dining","Cloud kitchen or takeaway","Other food business"] },
+    { title: "How many outlets do you operate?", hint: "We can plan for one location or multiple branches.", answers: ["1 outlet","2–3 outlets","4–10 outlets","More than 10 outlets","Planning to open soon"] },
+    { title: "What would you most like to improve?", hint: "Choose your biggest current priority.", answers: ["Digital menu and QR access","Order handling and kitchen coordination","Table and staff management","Billing and payment workflow","Customer feedback and repeat visits","A complete restaurant system"] },
+    { title: "How do customers currently place orders?", hint: "Pick the closest description.", answers: ["Directly with staff / at the counter","Through printed menus and phone calls","Through WhatsApp or social media","Through delivery platforms","We use an existing POS or software","We are setting up the process"] },
+    { title: "When are you looking to get started?", hint: "This helps us understand your timeline.", answers: ["Immediately","Within 2–4 weeks","In 1–3 months","Just exploring options"] }
+  ];
+  const answers = [];
+  let currentQuestion = 0;
+  const stage = document.getElementById('wizard-stage');
+  const back = document.getElementById('wizard-back');
+  const label = document.getElementById('wizard-step-label');
+  const percent = document.getElementById('wizard-percent');
+  const fill = document.getElementById('wizard-progress-fill');
+  const contact = document.getElementById('wizard-contact');
+  const footer = document.querySelector('.wizard-footer');
+  const renderQuestion = () => {
+    const q = questions[currentQuestion];
+    const progress = Math.round(((currentQuestion + 1) / questions.length) * 100);
+    label.textContent = 'QUESTION ' + (currentQuestion + 1) + ' OF ' + questions.length;
+    percent.textContent = progress + '%';
+    fill.style.width = progress + '%';
+    back.disabled = currentQuestion === 0;
+    stage.innerHTML = '<div class="wizard-question"><h3>' + q.title + '</h3><p>' + q.hint + '</p><div class="wizard-options">' +
+      q.answers.map((answer, i) => '<button type="button" class="wizard-option" data-index="' + i + '">' + answer + '<span>↗</span></button>').join('') +
+      '</div></div>';
+    stage.querySelectorAll('.wizard-option').forEach(button => {
+      button.addEventListener('click', () => {
+        answers[currentQuestion] = q.answers[Number(button.dataset.index)];
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion++;
+          renderQuestion();
+        } else {
+          stage.hidden = true;
+          footer.hidden = true;
+          contact.hidden = false;
+          label.textContent = 'ALL QUESTIONS COMPLETED';
+          percent.textContent = '100%';
+          fill.style.width = '100%';
+          contact.querySelector('h3').focus?.();
+        }
+      });
+    });
+  };
+  back.addEventListener('click', () => {
+    if (contact.hidden === false) {
+      contact.hidden = true;
+      stage.hidden = false;
+      footer.hidden = false;
+      currentQuestion = questions.length - 1;
+      renderQuestion();
+      return;
+    }
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      renderQuestion();
+    }
+  });
+  document.getElementById('restaurant-lead-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const details = [
+      'Restaurant Management System Enquiry',
+      '',
+      ...questions.map((q, i) => q.title + '\\n' + (answers[i] || 'Not provided')),
+      '',
+      'Contact details',
+      'Name: ' + data.get('name'),
+      'Business: ' + data.get('business'),
+      'Phone: ' + data.get('phone'),
+      'Email: ' + (data.get('email') || 'Not provided'),
+      'City: ' + data.get('city')
+    ].join('\\n');
+    const mailto = 'mailto:nexwith@gmail.com?subject=' + encodeURIComponent('Restaurant Management System Enquiry') + '&body=' + encodeURIComponent(details);
+    document.getElementById('wizard-contact').hidden = true;
+    document.getElementById('wizard-success').hidden = false;
+    document.querySelector('.wizard-top').hidden = true;
+    document.querySelector('.wizard-progress').hidden = true;
+    window.location.href = mailto;
+  });
+  renderQuestion();
+
 </script>
 </body>
 </html>
