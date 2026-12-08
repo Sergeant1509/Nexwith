@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f3">
+  <meta name="description" content="Restaurant technology by Nexwith: digital menus, QR ordering, order workflows, table operations and customer engagement in one connected system.">
+  <title>Restaurant Management System | Nexwith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=20261209-product1">
+  <link rel="icon" href="/nexwith-symbol.svg" type="image/svg+xml">
+  <style>
+    .product-page{--p-blue:#1768d2;--p-ink:#111d32}
+    .product-hero{padding:94px 0 76px;background:radial-gradient(ellipse at 82% 20%,rgba(23,104,210,.11),transparent 36%),linear-gradient(180deg,#f5f6f3,#edf2f7);overflow:hidden}
+    .product-hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:64px;align-items:center}
+    .product-kicker,.product-eyebrow{font:700 10px var(--font-head);letter-spacing:.15em;color:var(--p-blue);text-transform:uppercase}
+    .product-kicker{display:flex;align-items:center;gap:10px}
+    .product-kicker:before{content:"";width:24px;height:2px;background:var(--gold)}
+    .product-hero h1{font:600 clamp(42px,6vw,72px)/1.02 var(--font-head);letter-spacing:-.055em;margin:22px 0}
+    .product-hero h1 span,.product-section h2 span{color:var(--p-blue)}
+    .product-lead{font-size:17px;line-height:1.75;color:#5f6c7e;max-width:590px}
+    .product-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .product-actions .btn{border-radius:7px}
+    .product-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#657184;font-size:11px;font-weight:700}
+    .product-proof span{display:flex;align-items:center;gap:8px}
+    .product-proof i{width:7px;height:7px;border-radius:50%;background:#23875c}
+    .product-visual{position:relative;min-height:440px;display:grid;place-items:center}
+    .ops-window{width:min(100%,490px);background:#fff;border:1px solid #dfe5ed;border-radius:16px;box-shadow:0 30px 80px rgba(17,29,50,.14);overflow:hidden;transform:rotate(1.2deg)}
+    .ops-top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #edf0f4;font-size:10px;font-weight:700;color:#6a7789;letter-spacing:.08em}
+    .ops-dots{display:flex;gap:5px}.ops-dots i{width:7px;height:7px;border-radius:50%;background:#d5dce5}
+    .ops-body{padding:22px}
+    .ops-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .ops-title strong{font:600 19px var(--font-head)}
+    .ops-title small{font-size:10px;color:#7a8798}
+    .ops-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .ops-stat{padding:13px;border:1px solid #e8edf3;border-radius:9px;background:#fbfcfd}
+    .ops-stat small{display:block;color:#7a8798;font-size:9px}.ops-stat b{display:block;font:600 20px var(--font-head);margin-top:6px}
+    .ops-orders{margin-top:18px;border:1px solid #e8edf3;border-radius:10px;overflow:hidden}
+    .ops-orders-head,.ops-order{display:grid;grid-template-columns:1.2fr 1fr .7fr;gap:8px;padding:12px 14px;font-size:10px}
+    .ops-orders-head{background:#f7f9fb;color:#758195;font-weight:700}
+    .ops-order{border-top:1px solid #edf0f4;color:#344258;align-items:center}
+    .ops-pill{justify-self:start;padding:4px 7px;border-radius:20px;background:#eaf4ee;color:#23875c;font-size:9px;font-weight:700}
+    .float-tag{position:absolute;background:#fff;border:1px solid #e2e8ef;border-radius:10px;padding:12px 15px;box-shadow:0 12px 30px rgba(17,29,50,.1);font-size:11px;font-weight:700}
+    .float-tag small{display:block;color:#7b8798;font-weight:500;margin-top:3px}
+    .tag-menu{left:-2px;top:55px}.tag-orders{right:-6px;bottom:52px}
+    .product-section{padding:88px 0}
+    .product-section.alt{background:#fff}
+    .product-section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:38px}
+    .product-section h2{font:600 clamp(32px,4vw,48px)/1.08 var(--font-head);letter-spacing:-.04em;margin:12px 0 0}
+    .product-section-head>p{max-width:440px;color:#697689;line-height:1.75;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature-card{padding:25px;border:1px solid #e0e5eb;border-radius:12px;background:#fff;min-height:220px;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .feature-card:hover{transform:translateY(-4px);border-color:#b8cce8;box-shadow:0 16px 34px rgba(17,29,50,.07)}
+    .feature-icon{width:40px;height:40px;border-radius:10px;background:#edf4fd;color:var(--p-blue);display:grid;place-items:center;font:600 17px var(--font-head)}
+    .feature-card h3{font:600 18px var(--font-head);margin:19px 0 8px}
+    .feature-card p{margin:0;color:#697689;font-size:13px;line-height:1.7}
+    .flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #e0e5eb;border-radius:12px;overflow:hidden;background:#fff}
+    .flow-step{padding:25px 22px;min-height:190px;border-right:1px solid #e0e5eb}
+    .flow-step:last-child{border:0}
+    .flow-step>span{font:600 12px var(--font-head);color:var(--p-blue)}
+    .flow-step h3{font:600 17px var(--font-head);margin:18px 0 8px}
+    .flow-step p{font-size:12px;line-height:1.7;color:#697689;margin:0}
+    .outcomes{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .outcomes-copy p{color:#697689;line-height:1.8}
+    .outcome-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .outcome{padding:18px;border-left:2px solid var(--gold);background:#f7f9fb}
+    .outcome b{display:block;font:600 15px var(--font-head)}.outcome span{display:block;color:#748094;font-size:11px;margin-top:5px}
+    .product-cta{padding:72px 0;background:#111d32;color:#fff}
+    .product-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .product-cta h2{font:600 clamp(30px,4vw,46px)/1.1 var(--font-head);letter-spacing:-.04em;margin:10px 0}
+    .product-cta p{color:#b9c4d3;max-width:560px;margin:0}
+    .product-cta .eyebrow{color:#8db9f1}
+    .product-cta .btn{white-space:nowrap}
+    .product-note{font-size:11px;color:#778397;margin-top:20px;line-height:1.7}
+    @media(max-width:900px){.product-hero-grid,.outcomes{grid-template-columns:1fr;gap:28px}.product-visual{min-height:390px}.feature-grid{grid-template-columns:repeat(2,1fr)}.flow-grid{grid-template-columns:repeat(2,1fr)}.flow-step:nth-child(2){border-right:0}.flow-step:nth-child(-n+2){border-bottom:1px solid #e0e5eb}}
+    @media(max-width:600px){.product-hero{padding:66px 0 48px}.product-hero-grid{gap:12px}.product-hero h1{font-size:43px}.product-lead{font-size:15px}.product-visual{min-height:340px;margin:0 -8px}.ops-body{padding:14px}.ops-stat{padding:9px}.ops-stat b{font-size:16px}.float-tag{font-size:9px;padding:9px 11px}.tag-menu{left:0;top:20px}.tag-orders{right:0;bottom:20px}.product-section{padding:64px 0}.product-section-head{display:block}.product-section-head>p{margin-top:18px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:0}.flow-grid{grid-template-columns:1fr}.flow-step{min-height:0;border-right:0;border-bottom:1px solid #e0e5eb!important}.flow-step:last-child{border-bottom:0!important}.outcome-list{grid-template-columns:1fr 1fr}.product-cta-inner{display:block}.product-cta .btn{margin-top:24px}.product-proof{gap:12px}.ops-orders-head,.ops-order{font-size:9px;padding:10px}}
+    @media(prefers-reduced-motion:reduce){.feature-card{transition:none}}
+  </style>
+</head>
+<body class="product-page">
+<header class="header" id="top">
+  <div class="shell nav-shell">
+    <a class="logo" href="/" aria-label="Nexwith home"><img src="/nexwith-logo.png" alt="Nexwith"></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="/#services">Services</a>
+      <a href="/restaurant-management" aria-current="page">Restaurant systems</a>
+      <a href="/#approach">How we work</a>
+      <a href="/careers">Careers</a>
+      <a class="nav-contact" href="#product-enquiry">Discuss your setup <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="product-hero">
+    <div class="shell product-hero-grid">
+      <div>
+        <p class="product-kicker">NEXWITH · RESTAURANT TECHNOLOGY</p>
+        <h1>Run service.<br><span>Not paperwork.</span></h1>
+        <p class="product-lead">A connected digital system for restaurants, cafés and food businesses. Bring your menu, table experience, order flow and customer touchpoints into one organised workflow.</p>
+        <div class="product-actions">
+          <a class="btn btn-dark" href="#product-enquiry">Discuss your restaurant <span>↗</span></a>
+          <a class="btn btn-quiet" href="#capabilities">Explore capabilities <span>↓</span></a>
+        </div>
+        <div class="product-proof"><span><i></i> Mobile-friendly customer experience</span><span><i></i> Configured around your operations</span></div>
+      </div>
+      <div class="product-visual" aria-label="Illustrative restaurant operations dashboard">
+        <div class="float-tag tag-menu">Digital menu<small>Items, prices & availability</small></div>
+        <div class="ops-window">
+          <div class="ops-top"><span>RESTAURANT OPERATIONS</span><span class="ops-dots"><i></i><i></i><i></i></span></div>
+          <div class="ops-body">
+            <div class="ops-title"><strong>Service overview</strong><small>Illustrative dashboard</small></div>
+            <div class="ops-stats">
+              <div class="ops-stat"><small>Active tables</small><b>08</b></div>
+              <div class="ops-stat"><small>Open orders</small><b>12</b></div>
+              <div class="ops-stat"><small>Menu items</small><b>64</b></div>
+            </div>
+            <div class="ops-orders">
+              <div class="ops-orders-head"><span>ORDER</span><span>TYPE</span><span>STATUS</span></div>
+              <div class="ops-order"><b>#1048</b><span>Table 04</span><span class="ops-pill">Preparing</span></div>
+              <div class="ops-order"><b>#1047</b><span>Takeaway</span><span class="ops-pill">Ready</span></div>
+              <div class="ops-order"><b>#1046</b><span>Table 02</span><span class="ops-pill">Preparing</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-tag tag-orders">Order visibility<small>Follow each order's progress</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section" id="capabilities">
+    <div class="shell">
+      <div class="product-section-head">
+        <div><p class="product-eyebrow">01 / CORE CAPABILITIES</p><h2>The essentials,<br><span>working together.</span></h2></div>
+        <p>Replace disconnected processes with a clearer operating layer for your team and a smoother digital experience for your guests.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">01</div><h3>Dynamic digital menu</h3><p>Manage categories, dishes, descriptions, images, variants and prices. Update the menu without reprinting physical copies.</p></article>
+        <article class="feature-card"><div class="feature-icon">02</div><h3>QR menu & table access</h3><p>Give each table a scannable entry point to your menu, helping guests browse on their own phones.</p></article>
+        <article class="feature-card"><div class="feature-icon">03</div><h3>Order management</h3><p>Keep incoming orders organised with clear order details, status updates and a consistent service workflow.</p></article>
+        <article class="feature-card"><div class="feature-icon">04</div><h3>Kitchen coordination</h3><p>Make order information easier for front-of-house and kitchen teams to follow and act on.</p></article>
+        <article class="feature-card"><div class="feature-icon">05</div><h3>Table & staff operations</h3><p>Organise table status and staff access around the roles and day-to-day processes of your restaurant.</p></article>
+        <article class="feature-card"><div class="feature-icon">06</div><h3>Payments & billing workflow</h3><p>Connect the billing journey to the restaurant's selected payment process and reduce avoidable manual hand-offs.</p></article>
+        <article class="feature-card"><div class="feature-icon">07</div><h3>Customer feedback</h3><p>Give guests a simple way to share feedback after their experience and help your team identify service issues.</p></article>
+        <article class="feature-card"><div class="feature-icon">08</div><h3>Offers & repeat visits</h3><p>Present relevant offers and customer incentives that encourage guests to return and engage directly.</p></article>
+        <article class="feature-card"><div class="feature-icon">09</div><h3>Business insights</h3><p>Bring operational activity into clearer reports so owners can review orders, performance and service patterns.</p></article>
+      </div>
+      <p class="product-note">Capabilities are scoped to the restaurant's workflow. Payment providers, POS hardware, delivery platforms and other third-party integrations are subject to compatibility and separate configuration.</p>
+    </div>
+  </section>
+
+  <section class="product-section alt">
+    <div class="shell">
+      <div class="product-section-head">
+        <div><p class="product-eyebrow">02 / HOW THE FLOW CONNECTS</p><h2>From menu scan<br><span>to completed service.</span></h2></div>
+        <p>A simpler sequence for guests and staff, with fewer points where information has to be repeated manually.</p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-step"><span>STEP 01</span><h3>Guest scans</h3><p>A table QR code opens the restaurant's digital menu on the guest's phone.</p></article>
+        <article class="flow-step"><span>STEP 02</span><h3>Guest explores</h3><p>They review available dishes, options and current menu information.</p></article>
+        <article class="flow-step"><span>STEP 03</span><h3>Team processes</h3><p>Order details move into the agreed restaurant workflow for preparation and service.</p></article>
+        <article class="flow-step"><span>STEP 04</span><h3>Experience continues</h3><p>Billing, feedback and return-visit touchpoints support the wider guest journey.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <div class="shell outcomes">
+      <div class="outcomes-copy">
+        <p class="product-eyebrow">03 / BUILT AROUND THE BUSINESS</p>
+        <h2 class="product-section h2">Useful for the<br><span>whole operation.</span></h2>
+        <p>Whether you run a café, a family restaurant, a quick-service outlet or a multi-location food business, the system should fit the way your team actually works—not force you into an unsuitable process.</p>
+      </div>
+      <div class="outcome-list">
+        <div class="outcome"><b>Restaurant owners</b><span>Visibility into day-to-day activity</span></div>
+        <div class="outcome"><b>Service teams</b><span>Clearer order and table workflows</span></div>
+        <div class="outcome"><b>Kitchen teams</b><span>More organised order information</span></div>
+        <div class="outcome"><b>Guests</b><span>Convenient menu access and feedback</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-cta" id="product-enquiry">
+    <div class="shell product-cta-inner">
+      <div><p class="product-eyebrow">04 / LET'S MAP YOUR WORKFLOW</p><h2>Your restaurant has its own rhythm.<br>Its software should too.</h2><p>Tell us how your restaurant currently handles menus, tables and orders. Nexwith will help define a practical digital setup around those needs.</p></div>
+      <a class="btn btn-light" href="mailto:nexwith@gmail.com?subject=Restaurant%20Management%20System%20Enquiry">Request a discussion <span>↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="shell footer-main"><a class="footer-logo" href="/"><img src="/nexwith-logo.png" alt="Nexwith"></a><p>Digital growth & business solutions.<br>Built around what your business needs.</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div>
+  <div class="shell footer-bottom"><span>© <span id="year"></span> Nexwith. All rights reserved.</span><div><a href="/">Home</a><a href="/#services">Services</a><a href="/careers">Careers</a><a href="https://www.instagram.com/nexwith/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/company/nexwith/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><span>India · Working everywhere</span></div>
+</footer>
+<script>
+(() => {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav?.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+  });
+  nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open');
+  }));
+})();
+</script>
+</body>
+</html>
