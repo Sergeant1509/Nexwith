@@ -1,145 +1,124 @@
-(() => {
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+// Only add quotes here after the client approves the wording and attribution.
+// Each entry needs three strings: quote, name and byline. Never commit private feedback.
+const testimonials = [];
 
-  // Current year
-  const year = $('#year');
-  if (year) year.textContent = new Date().getFullYear();
-
-  // Compact mobile navigation
-  const menuButton = $('.menu-toggle');
-  const nav = $('.nav');
-  const closeMenu = () => {
-    nav?.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open menu');
-    document.body.classList.remove('menu-open');
-  };
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    nav?.classList.toggle('open', open);
-    document.body.classList.toggle('menu-open', open);
-  });
-  $$('.nav a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-  document.addEventListener('click', event => {
-    if (nav?.classList.contains('open') && !nav.contains(event.target) && !menuButton?.contains(event.target)) closeMenu();
-  });
-
-
-  // Consistent anchor scrolling: account for the sticky header instead of
-  // relying on the browser's default hash alignment.
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href*="#"]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    let destination;
-    try { destination = new URL(link.href, window.location.href); } catch { return; }
-    const normalizePath = path => path.length > 1 ? path.replace(/\/+$/, '') : path;
-    if (destination.origin !== window.location.origin || normalizePath(destination.pathname) !== normalizePath(window.location.pathname) || !destination.hash) return;
-    const id = decodeURIComponent(destination.hash.slice(1));
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    closeMenu();
-    if (window.location.hash !== destination.hash) history.pushState(null, '', destination.hash);
-    const stickyHeader = document.querySelector('.header');
-    const headerHeight = stickyHeader ? stickyHeader.getBoundingClientRect().height : 0;
-    const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 22;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
-  });
-
-  // Reveal content as it enters view. No layout measurements are done per frame.
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets = $$('.section-head, .service-item, .price-card, .steps article, .faq-list details, .contact-copy, .lead-form, .closing-inner');
-  revealTargets.forEach((el, index) => {
-    el.classList.add('reveal');
-    if (index % 4) el.classList.add(`reveal-delay-${index % 4}`);
-  });
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealTargets.forEach(el => observer.observe(el));
+function prepareMessage(event, subject, body) {
+  const status = event.currentTarget.querySelector('[role="status"]');
+  if (event.submitter?.value === 'whatsapp') {
+    window.open('https://wa.me/916306799173?text=' + encodeURIComponent(subject + '\n\n' + body), '_blank', 'noopener,noreferrer');
+    status.textContent = 'Send the prepared message in WhatsApp. If it didn’t open, you can also email nexwith@gmail.com.';
   } else {
-    revealTargets.forEach(el => el.classList.add('is-visible'));
+    status.textContent = 'Send the draft in your email app. If it didn’t open, email nexwith@gmail.com directly.';
+    location.href = 'mailto:nexwith@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+}
+
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const menu = $('#menu');
+  const nav = $('#main-nav');
+  $('#year').textContent = new Date().getFullYear();
+  function displayMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    nav.classList.toggle('open', open);
+  }
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    displayMenu(open);
+    if (open) nav.querySelector('a').focus({preventScroll: true});
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      displayMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) displayMenu(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest('.header')) displayMenu(false);
+  });
+  matchMedia('(max-width: 960px)').addEventListener('change', () => displayMenu(false));
+
+  // The application module enables submission only after Firebase is available.
+  if ($('#apply-form')) {
+    setTimeout(() => {
+      if ($('#application-note').textContent.includes('Loading the application')) {
+        $('#application-note').textContent = 'The application service could not load. Refresh the page or contact nexwith@gmail.com.';
+      }
+    }, 9000);
   }
 
-  // FAQ accordion: keep one answer open at a time.
-  const faqItems = $$('.faq-list details');
-  faqItems.forEach(item => item.addEventListener('toggle', () => {
-    if (!item.open) return;
-    faqItems.forEach(other => { if (other !== item) other.open = false; });
-  }));
-
-  // Service and package links prefill the enquiry form.
-  const serviceField = $('#service');
-  const messageField = $('#message');
-  $$('[data-service], [data-package]').forEach(link => {
-    link.addEventListener('click', () => {
-      const service = link.dataset.service;
-      const packageName = link.dataset.package;
-      if (serviceField && service) serviceField.value = service;
-      if (messageField && packageName) {
-        const prefix = `I'm interested in the ${packageName} package.`;
-        if (!messageField.value.trim() || !messageField.value.includes(prefix)) {
-          messageField.value = `${prefix}\n\n${messageField.value}`.trim();
-        }
-      }
+  document.querySelectorAll('[data-open]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const dialog = document.getElementById(trigger.dataset.open);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+  });
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('[data-close], a[href^="#"]')) dialog.close();
     });
   });
 
-  // Prepare an email without pretending the site has a server-side form backend.
+  const reviews = $('#testimonials');
+  if (reviews) {
+    for (const {quote, name, byline} of testimonials) {
+      if (![quote, name, byline].every(value => typeof value === 'string' && value.trim())) continue;
+      const card = document.createElement('figure');
+      const text = document.createElement('blockquote');
+      const author = document.createElement('figcaption');
+      text.textContent = '“' + quote + '”';
+      author.textContent = name + ' · ' + byline;
+      card.append(text, author);
+      reviews.querySelector('.quotes').append(card);
+      reviews.hidden = false;
+    }
+  }
+  $('#review-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const consent = data.has('publish') ? 'I give permission to publish my quote, name and attribution.' : 'Private feedback only. Do not publish.';
+    prepareMessage(event, 'Nexwith project feedback', [data.get('name'), data.get('byline'), data.get('quote'), consent].join('\n\n'));
+  });
+
+  const choices = document.querySelectorAll('.switch button');
+  function choosePlan(active) {
+    choices.forEach(choice => {
+      choice.setAttribute('aria-pressed', String(choice === active));
+      document.getElementById(choice.getAttribute('aria-controls')).hidden = choice !== active;
+    });
+  }
+  if (choices.length) {
+    $('.switch').hidden = false;
+    choices.forEach(choice => choice.addEventListener('click', () => choosePlan(choice)));
+    choosePlan(choices[0]);
+  }
+
+  const service = $('#service');
+  const message = $('#message');
+  let prefix = '';
+  function clearChoice() {
+    if (prefix && message.value.startsWith(prefix)) message.value = message.value.slice(prefix.length).trimStart();
+    prefix = '';
+  }
+  service?.addEventListener('change', clearChoice);
+  document.querySelectorAll('[data-service]').forEach(link => {
+    link.addEventListener('click', () => {
+      clearChoice();
+      service.value = link.dataset.service;
+      if (link.dataset.package) prefix = "I’m interested in the " + link.dataset.package + " package.";
+      if (link.closest('#crm-detail')) prefix = "I’d like to discuss a custom CRM.";
+      if (prefix) message.value = prefix + (message.value ? '\n\n' + message.value : '');
+    });
+  });
   $('#lead-form')?.addEventListener('submit', event => {
     event.preventDefault();
-    const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    const data = Object.fromEntries(new FormData(form).entries());
-    const subject = encodeURIComponent(`Nexwith enquiry — ${data.service}`);
-    const body = encodeURIComponent(
-      `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'Not provided'}\nService: ${data.service}\n\nProject details:\n${data.message}`
-    );
-    const note = $('#form-note');
-    if (note) note.textContent = 'Opening your email application with the enquiry details…';
-    window.location.href = `mailto:nexwith@gmail.com?subject=${subject}&body=${body}`;
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    prepareMessage(event, 'Nexwith enquiry — ' + data.service,
+      [data.name, data.email, data.phone, '', data.message].join('\n'));
   });
-
-  // Show the mobile contact bar after the hero has moved out of view.
-  const mobileCta = $('.mobile-contact');
-  const hero = $('.hero');
-  if (mobileCta && hero && 'IntersectionObserver' in window) {
-    const heroObserver = new IntersectionObserver(([entry]) => {
-      mobileCta.classList.toggle('visible', !entry.isIntersecting);
-    }, { threshold: 0.05 });
-    heroObserver.observe(hero);
-  }
-
-  // Subtle pointer parallax on the hero composition, disabled for touch/reduced motion.
-  const visual = $('.hero-visual');
-  if (visual && !reduceMotion && window.matchMedia('(pointer:fine)').matches) {
-    let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    visual.addEventListener('pointermove', event => {
-      const rect = visual.getBoundingClientRect();
-      pointerX = ((event.clientX - rect.left) / rect.width - .5) * 5;
-      pointerY = ((event.clientY - rect.top) / rect.height - .5) * 5;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        visual.style.setProperty('--pointer-x', `${pointerX}px`);
-        visual.style.setProperty('--pointer-y', `${pointerY}px`);
-        frame = 0;
-      });
-    });
-    visual.addEventListener('pointerleave', () => {
-      visual.style.setProperty('--pointer-x', '0px');
-      visual.style.setProperty('--pointer-y', '0px');
-    });
-  }
 })();

@@ -139,7 +139,7 @@ form?.addEventListener("submit", async event => {
     showSuccessPopup(applicantName);
   } catch (error) {
     console.error("Nexwith application submission failed:", error);
-    if (note) note.textContent = "";
+    if (note) note.textContent = "Please check your application or contact nexwith@gmail.com.";
 
     if (error?.code === "permission-denied") {
       showIssuePopup({
@@ -165,3 +165,7 @@ form?.addEventListener("submit", async event => {
     }
   }
 });
+
+// The form must not send details as a URL if Firebase cannot initialise.
+if (submitButton) submitButton.disabled = false;
+if (note) note.textContent = "Your application goes directly to the Nexwith recruitment team.";
