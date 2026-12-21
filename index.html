@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'none'; frame-src 'none'; form-action mailto:">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>Nexwith — Websites, digital marketing and automation</title>
@@ -9,15 +10,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nexwith — Websites, digital marketing and automation">
   <meta property="og:description" content="Explore Nexwith projects, compare website and social media packages, and talk to our team about local search, custom apps and WhatsApp automation.">
-  <meta property="og:image" content="https://nexwith.vercel.app/assets/flight.webp">
+  <meta property="og:image" content="https://nexwith.vercel.app/assets/nexwith-glass.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/nexwith-symbol.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.png">
-  <link rel="preload" href="/assets/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=261222">
+  <link rel="preload" href="/assets/studio-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/studio.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/editorial.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=261222-glass1">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Nexwith", "url": "https://nexwith.vercel.app/", "logo": "https://nexwith.vercel.app/nexwith-logo.png", "email": "nexwith@gmail.com", "telephone": "+916306799173", "sameAs": ["https://www.instagram.com/nexwith/", "https://www.linkedin.com/company/nexwith/"]}</script>
-  <script defer src="/script.js?v=261222"></script>
+  <script defer src="/script.js?v=261222-glass1"></script>
 
 </head>
 <body id="top">
@@ -34,55 +36,53 @@
         <a href="/careers">Careers</a>
         <a href="#faq">FAQs</a>
       </nav>
-      <a class="btn nav-cta" href="#contact">Start a project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
+      <a class="btn nav-cta" href="#contact">Let’s talk <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
       <button type="button" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
     </div>
   </header>
   <main id="main">
     <section class="hero" id="home">
-      <div class="sky" aria-hidden="true">
-        <img src="/assets/flight.webp" width="1774" height="887" alt="" fetchpriority="high">
-        <svg viewBox="0 0 1774 887" preserveAspectRatio="none" fill="none" stroke="#1466d5" stroke-width="2.4" stroke-dasharray="10 11" stroke-linecap="round">
-          <path class="wide" d="M 64 919 C 252 770 564 871 736 738 C 905 612 743 547 742 654 C 741 777 903 602 980 526"/>
-          <path class="medium" d="M 391 920 C 640 832 843 881 952 750 C 1020 655 862 627 884 705 C 910 786 970 610 980 526"/>
-          <path class="narrow" stroke-width="3.5" d="M 388 869 C 553 802 737 851 831 735 C 923 626 762 604 785 694 C 803 765 923 590 980 526"/>
-        </svg>
-      </div>
       <div class="shell">
-        <p class="label">Digital growth agency</p>
-        <h1>Your business,<br><span>better online.</span></h1>
-        <p class="lede">We build websites, run digital campaigns and automate follow-ups so you can turn more enquiries into customers.</p>
-        <div class="actions"><a class="btn" href="#contact">Start a project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a><a class="btn outline" href="#work">View our work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a></div>
+        <div class="hero-copy">
+        <p class="studio-tag"><svg class="burst" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M20 1v38" transform="rotate(0.0 20 20)"/><path d="M20 1v38" transform="rotate(22.5 20 20)"/><path d="M20 1v38" transform="rotate(45.0 20 20)"/><path d="M20 1v38" transform="rotate(67.5 20 20)"/><path d="M20 1v38" transform="rotate(90.0 20 20)"/><path d="M20 1v38" transform="rotate(112.5 20 20)"/><path d="M20 1v38" transform="rotate(135.0 20 20)"/><path d="M20 1v38" transform="rotate(157.5 20 20)"/></svg>Digital agency in Lucknow</p>
+        <h1>Websites that<br><span>win customers.</span></h1>
+        <p class="lede">Nexwith builds websites, runs digital campaigns and automates follow-ups to turn more enquiries into sales.</p>
+        <div class="actions"><a class="btn" href="#contact">Start a project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a><a class="btn hero-secondary" href="#work">View our work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a></div>
+        </div>
+        <div class="sculpture" aria-hidden="true">
+          <img src="/assets/nexwith-glass.webp" width="1402" height="1122" alt="" fetchpriority="high">
+        </div>
       </div>
     </section>
+    <div class="capabilities"><div class="shell"><a href="#contact" data-service="Web &amp; App Development"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M10 7 4 12l6 5M19 7l6 5-6 5M17 2l-5 20"/></svg>Web development</a><a href="#contact" data-service="Digital Marketing"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 10v5h6l13 5V4L9 10zM9 10v5m-4 0 1 6h4l-1-6M25 9v6"/></svg>Digital marketing</a><a href="#contact" data-service="Local SEO"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M21 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="13" cy="10" r="2.75"/></svg>Local SEO</a><a href="#contact" data-service="AI &amp; Business Automation"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M12 3C10.6 10 10 11 3 12.5 10 14 10.5 15 12 22 13.5 15 14 14 21 12.5 14 11 13.5 10 12 3ZM22 1v6m-3-3h6"/></svg>AI automation</a></div></div>
     <section class="section shell" id="work">
       <div class="section-head">
-        <h2>Selected work<span>.</span></h2>
-        <a href="#services" class="text-link">Explore services <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
+        <h2>Selected work<sup>03</sup></h2>
+        <a href="#services" class="text-link">Our services <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
       </div>
       <div class="portfolio">
         <button class="project" type="button" data-open="bharatforge-detail" aria-haspopup="dialog" aria-controls="bharatforge-detail">
           <span class="cover"><img src="/assets/bharatforge.webp" width="1080" height="720" loading="lazy" alt="BharatForge schedule mockup on a tablet at a pipeline site"></span>
-          <span class="caption"><span><small>Government &nbsp; / &nbsp; Infrastructure</small><strong>BharatForge</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
-          <span class="description">Built for government infrastructure teams, BharatForge links daily site reports to project schedules and flags delays.</span>
+          <span class="caption"><span><small>Government / Infrastructure</small><strong>BharatForge</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
+          <span class="description">Daily reports and delay tracking for government infrastructure projects.</span>
           <span class="award"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H3v2q0 5 5 5M18 5h3v2q0 5-5 5M12 14v5m-4 2h8"/></svg>SIH 2026 · Internal round winner</span>
         </button>
         <button class="project" type="button" data-open="nirnay-detail" aria-haspopup="dialog" aria-controls="nirnay-detail">
           <span class="cover"><img src="/assets/nirnay.webp" width="1080" height="720" loading="lazy" alt="NIRNAY tender review mockup with a document and checklist"></span>
-          <span class="caption"><span><small>Government &nbsp; / &nbsp; Procurement</small><strong>NIRNAY</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
-          <span class="description">Built for government procurement teams, NIRNAY compares bid documents with tender requirements and flags missing evidence.</span>
+          <span class="caption"><span><small>Government / Procurement</small><strong>NIRNAY</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
+          <span class="description">Bid review software that flags missing documents for government procurement teams.</span>
         </button>
         <a class="project" href="/restaurant-management">
           <span class="cover"><img src="/assets/restaurant.webp" width="1104" height="736" loading="lazy" alt="Nexwith Restaurant OS concept mockup"></span>
-          <span class="caption"><span><small>Hospitality &nbsp; / &nbsp; Product demo</small><strong>Nexwith Restaurant OS</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
-          <span class="description">Guests order from a QR menu. Staff track each table from the first order to the final bill.</span>
+          <span class="caption"><span><small>Hospitality / Product demo</small><strong>Restaurant OS</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
+          <span class="description">QR ordering, live kitchen tickets and billing for restaurants and cafés.</span>
         </a>
       </div>
       <dialog class="case-study" id="bharatforge-detail" aria-labelledby="bharatforge-title">
         <button type="button" class="round close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
         <img src="/assets/bharatforge.webp" width="1080" height="720" loading="lazy" alt="BharatForge schedule mockup on a tablet at a pipeline site">
         <div class="dialog-body">
-          <p class="label">Government &nbsp; / &nbsp; Infrastructure</p>
+          <p class="label">Government / Infrastructure</p>
           <h2 id="bharatforge-title">BharatForge</h2>
           <p>Team InfraForge built this prototype for Oil India Limited’s Smart India Hackathon challenge, SIH26122. It helps planners compare daily progress on site with the original project schedule.</p>
           <ul class="checks">
@@ -96,7 +96,7 @@
         <button type="button" class="round close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
         <img src="/assets/nirnay.webp" width="1080" height="720" loading="lazy" alt="NIRNAY tender review mockup with a document and checklist">
         <div class="dialog-body">
-          <p class="label">Government &nbsp; / &nbsp; Procurement</p>
+          <p class="label">Government / Procurement</p>
           <h2 id="nirnay-title">NIRNAY</h2>
           <p>This prototype brings each tender requirement and its supporting documents into one view. Reviewers can trace a finding back to the original bid and make the final decision themselves.</p>
           <ul class="checks">
@@ -118,23 +118,35 @@
         <button type="button" class="round close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
         <div class="dialog-body">
           <p class="label">Client feedback</p>
-          <h2 id="feedback-title">How did it go?</h2>
+          <h2 id="feedback-title" data-copy="title">How did it go?</h2>
           <form id="review-form" class="fields" method="dialog">
-            <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
-            <label>Role or business<input name="byline" autocomplete="organization" required maxlength="100"></label>
-            <label>What did we work on together?<textarea name="quote" required rows="4" maxlength="500" placeholder="Tell us about the project and what changed for you."></textarea></label>
-            <label class="permission"><input type="checkbox" name="publish">Nexwith may publish my feedback with my name and role or business.</label>
-            <button class="btn" type="submit">Prepare email <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></button>
-            <p class="note" role="status">Send the draft in your email app. Feedback stays private unless you grant permission above.</p>
+            <label class="feedback-language" lang="en">Language
+              <select id="review-language" name="language">
+                <option value="en">English</option>
+                <option value="mixed">Hinglish</option>
+                <option value="hi">Hindi (Roman)</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label><span data-copy="name">Your name</span><input name="name" autocomplete="name" required maxlength="80"></label>
+              <label><span data-copy="byline">Role or business</span><input name="byline" autocomplete="organization" required maxlength="100"></label>
+            </div>
+            <label><span data-copy="question">What did we work on together?</span><textarea name="quote" required rows="3" maxlength="500"></textarea></label>
+            <label class="permission"><input type="checkbox" name="publish" autocomplete="off"><span data-copy="permission">Nexwith may publish my feedback with my name and role or business.</span></label>
+            <figure id="quote-preview" hidden>
+              <div data-copy="preview"></div><blockquote></blockquote><figcaption></figcaption>
+            </figure>
+            <button class="btn" type="submit"><span data-copy="send">Prepare email</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></button>
+            <p class="note" role="status">Your feedback stays private unless you give permission above.</p>
           </form>
         </div>
       </dialog>
     </section>
-    <section class="section tint" id="services">
-      <div class="shell split">
-        <div><p class="label">Services</p><h2>How we can help<span>.</span></h2>
-          <p class="description">Choose a service to start an enquiry, or tell us where you’re getting stuck.</p>
-          <a class="text-link" href="#contact">Talk to us <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
+    <section class="section night" id="services">
+      <div class="shell service-layout">
+        <div><p class="label">Services</p><h2>What we do<span>.</span></h2>
+          <p class="description">Choose a service to tell us about your project.</p>
+          <a class="text-link" href="#contact">Discuss a project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
         </div>
         <div class="services">
           <a href="#contact" data-service="Web &amp; App Development" class="service"><span class="pictogram"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-web"/></svg></span><span><strong>Websites &amp; apps</strong><span class="description">Give customers a place to book a visit, browse a menu or request a quote. We also build web apps and dashboards for your team.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
@@ -146,7 +158,7 @@
     </section>
     <section class="shell section" id="packages">
       <div class="section-head">
-        <h2>Pricing<span>.</span></h2>
+        <h2>Our pricing<span>.</span></h2>
         <div class="switch" aria-label="Package type" role="group" hidden>
           <button type="button" aria-pressed="true" aria-controls="web-plans">Websites</button>
           <button type="button" aria-pressed="false" aria-controls="social-plans">Social media</button>
@@ -201,7 +213,7 @@
       </div>
     </section>
     <section class="section shell split" id="faq">
-      <h2>Frequently asked questions<span>.</span></h2>
+      <h2>Common questions<span>.</span></h2>
       <div class="questions">
         <details name="faq"><summary>Can I start with a single service?</summary><p>Yes. We can start with a landing page, a social media package or a single task you want to automate.</p></details>
         <details name="faq"><summary>Can you work with my existing website?</summary><p>Share the link and what you want to change. We’ll review your setup and tell you what we can reuse before quoting.</p></details>
@@ -214,7 +226,7 @@
       <div class="shell split">
         <div>
           <p class="label">Contact Nexwith</p>
-          <h2>Start a project<span>.</span></h2>
+          <h2>Let’s work<br><em>together.</em></h2>
           <p class="description">Tell us about your business and the problem you want to solve.</p>
           <div class="direct">
             <a href="mailto:nexwith@gmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>nexwith@gmail.com</a>

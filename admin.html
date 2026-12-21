@@ -7,16 +7,13 @@
 <link rel="shortcut icon" type="image/svg+xml" href="/nexwith-symbol.svg?v=20261116-qa5">
 <link rel="apple-touch-icon" href="/icon.png">
 <title>Admin — Nexwith</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=20261116-icons1">
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="admin.css?v=261222-security">
 </head>
 <body>
-<section id="login-view" class="login-screen"><div class="login-card"><img class="login-symbol" src="nexwith-symbol.svg" alt="Nexwith"><div class="eyebrow">RESTRICTED ACCESS</div><h2>Administrator sign in</h2><p>Sign in with an authorized Nexwith administrator Google account.</p><button id="google-login" class="primary-btn" type="button">Continue with Google <span>↗</span></button><p id="login-error" class="error-text" role="alert"></p></div></section>
+<section id="login-view" class="login-screen"><div class="login-card"><img class="login-symbol" src="nexwith-symbol.svg" alt="Nexwith"><div class="eyebrow">RESTRICTED ACCESS</div><h2>Administrator sign in</h2><p>Sign in with an authorized Nexwith administrator Google account.</p><button id="google-login" disabled class="primary-btn" type="button">Continue with Google <span>↗</span></button><p id="login-error" class="error-text" role="alert">Connecting to Google…</p></div></section>
 <div class="admin-shell" id="admin-shell" hidden>
   <aside class="sidebar"><a class="brand" href="/" aria-label="Nexwith home"><img src="nexwith-logo.png" alt="Nexwith"><span class="brand-divider"></span><span class="brand-caption">RECRUITMENT<br>WORKSPACE</span></a>
-    <div class="side-label">WORKSPACE</div><a class="side-link active" href="#overview"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>Overview</span></a><a class="side-link" href="#applications"><i data-lucide="users" aria-hidden="true"></i><span>Applications</span></a>
+    <div class="side-label">WORKSPACE</div><a class="side-link active" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z"/></svg><span>Overview</span></a><a class="side-link" href="#applications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M21 21v-2a5 5 0 0 0-4-5M15 3a4 4 0 0 1 0 8M12 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg><span>Applications</span></a>
     <div class="sidebar-bottom"><span class="live-dot"></span> Live database connection </div>
   </aside>
   <main class="main">
@@ -29,16 +26,48 @@
         <article class="stat-card"><span>Rejected</span><strong id="rejected-count">0</strong><small>Declined applications</small></article>
       </section>
       <section class="content-panel" id="applications">
-        <div class="panel-heading"><div><div class="eyebrow">CANDIDATE PIPELINE</div><h2>Applications</h2><p>Review applicants, record decisions and contact them.</p></div><div class="export-actions"><button id="export-csv" class="secondary-btn">Export CSV</button><button id="export-xlsx" class="primary-btn">Export Excel</button></div></div>
-        <div class="toolbar"><input id="search-input" type="search" placeholder="Search name, email, city or role…"><select id="status-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="shortlisted">Shortlisted</option></select><select id="role-filter"><option value="all">All opportunities</option></select><select id="sort-filter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option></select></div>
+        <div class="panel-heading"><div><div class="eyebrow">CANDIDATE PIPELINE</div><h2>Applications</h2><p>Review applicants, record decisions and contact them.</p></div><div class="export-actions">
+          <button id="unlock-export" class="secondary-btn">Unlock file</button>
+          <button id="open-export" class="primary-btn">Export applications</button>
+        </div></div>
+        <div class="toolbar"><input id="search-input" autocomplete="off" type="search" placeholder="Search name, email, city or role…"><select id="status-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="shortlisted">Shortlisted</option></select><select id="role-filter"><option value="all">All opportunities</option></select><select id="sort-filter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option></select></div>
         <div class="table-wrap"><table><thead><tr><th>APPLICANT</th><th>LOCATION</th><th>OPPORTUNITY</th><th>SUBMITTED</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="applications-body"><tr><td colspan="6" class="empty-cell">Waiting for applications…</td></tr></tbody></table></div>
         <div class="panel-footer"><span id="results-count">0 applications</span><span>Updates appear automatically</span></div>
       </section>
     </section>
   </main>
 </div>
-<dialog id="review-dialog" class="review-dialog"><form method="dialog" class="dialog-head"><div><div class="eyebrow">APPLICATION PROFILE</div><h2 id="detail-name">Applicant</h2><p id="detail-meta"></p></div><button class="close-btn" aria-label="Close">×</button></form><div id="detail-content" class="detail-content"></div><div class="review-controls"><label for="review-status">Application status</label><select id="review-status"><option value="pending">Pending</option><option value="shortlisted">Shortlisted</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select><label for="review-notes">Internal review notes</label><textarea id="review-notes" rows="4" placeholder="Add interview notes, observations or follow-up…"></textarea><div class="dialog-actions"><button id="save-review" type="button" class="primary-btn">Save review</button><button id="email-applicant" type="button" class="secondary-btn">Email applicant ↗</button></div><p id="review-feedback" class="feedback"></p></div></dialog>
-<script type="module" src="admin.js?v=20261116-qa8"></script>
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-<script src="/icons.js?v=20261116-icons2" defer></script>
+<dialog id="review-dialog" class="review-dialog"><form method="dialog" class="dialog-head"><div><div class="eyebrow">APPLICATION PROFILE</div><h2 id="detail-name">Applicant</h2><p id="detail-meta"></p></div><button class="close-btn" aria-label="Close">×</button></form><div id="detail-content" class="detail-content"></div><div class="review-controls"><label for="review-status">Application status</label><select id="review-status"><option value="pending">Pending</option><option value="shortlisted">Shortlisted</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select><label for="review-notes">Internal review notes</label><textarea id="review-notes" maxlength="5000" autocomplete="off" rows="4" placeholder="Add interview notes, observations or follow-up…"></textarea><div class="dialog-actions"><button id="save-review" type="button" class="primary-btn">Save review</button><button id="email-applicant" type="button" class="secondary-btn">Email applicant ↗</button></div><p id="review-feedback" class="feedback"></p></div></dialog>
+<dialog id="export-dialog" class="review-dialog" aria-labelledby="export-heading">
+  <div class="dialog-head">
+    <div><div class="eyebrow">APPLICANT DATA</div><h2 id="export-heading">Export applications</h2></div>
+    <button type="button" class="close-btn" aria-label="Close" id="close-export">×</button>
+  </div>
+  <form id="export-form" method="dialog" class="review-controls" autocomplete="off">
+    <div id="format-field">
+      <label for="export-format">File format</label>
+      <select id="export-format">
+        <option value="encrypted">Encrypted CSV (.nxcsv)</option>
+        <option value="csv">CSV (.csv) · Unencrypted</option>
+        <option value="xlsx">Excel (.xlsx) · Unencrypted</option>
+      </select>
+    </div>
+    <div id="file-field" hidden>
+      <label for="export-file">Encrypted file</label>
+      <input id="export-file" type="file" accept=".nxcsv" required disabled>
+    </div>
+    <p id="export-help"></p>
+    <div id="password-field">
+      <label for="export-password">Passphrase · 14 characters minimum</label>
+      <input type="password" id="export-password" minlength="14" maxlength="256" autocomplete="off" required>
+    </div>
+    <div id="confirmation-field">
+      <label for="export-repeat">Repeat passphrase</label>
+      <input type="password" id="export-repeat" minlength="14" maxlength="256" autocomplete="off" required>
+    </div>
+    <button type="submit" id="run-export" class="primary-btn">Download encrypted CSV</button>
+    <div id="export-error" role="alert"></div>
+  </form>
+</dialog>
+<script type="module" src="admin.js?v=261222-security"></script>
 </body></html>

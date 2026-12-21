@@ -3,6 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
       return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
         && request.auth.token.email_verified == true
         && request.auth.token.email in [
           'nexwith@gmail.com',
@@ -16,29 +17,47 @@ service cloud.firestore {
       return exists(legacyPath) && get(legacyPath).data.role == role;
     }
 
-    match /applications/{applicationId} {
-      // Applicants can submit once per email + position. Existing legacy
-      // email-keyed applications only block a repeat for that same position.
-      allow create: if request.resource.data.email is string
-        && request.resource.data.email == request.resource.data.email.lower()
-        && request.resource.data.role is string
-        && request.resource.data.roleKey is string
-        && request.resource.data.roleKey.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
-        && applicationId == request.resource.data.email + '__' + request.resource.data.roleKey
-        && !legacyApplicationHasSameRole(request.resource.data.email, request.resource.data.role)
-        && request.resource.data.keys().hasOnly([
-          'name','email','phone','city','education','role','roleKey',
-          'workMode','duration','compensation','availability','about',
-          'resumeLink','links','createdAt'
-        ]);
+    function textField(value, limit) {
+      return value is string && value.size() <= limit && value.matches('(?s).*\\S.*');
+    }
 
-      // Only the three authorized administrators can read or manage applications.
-      allow read: if isAdmin();
+    function validApplication(a) {
+      let fields = [
+        'name', 'email', 'phone', 'city', 'education', 'role', 'roleKey',
+        'workMode', 'duration', 'compensation', 'availability', 'about',
+        'resumeLink', 'links', 'createdAt'
+      ];
+      return a.keys().hasOnly(fields) && a.keys().hasAll(fields)
+        && a.createdAt == request.time
+        && a.role == 'Business Development & Client Outreach Intern'
+        && a.roleKey == 'business-development-client-outreach-intern'
+        && a.workMode == 'Remote' && a.duration == '3 months'
+        && a.compensation == 'Performance-based incentives'
+        && a.availability in ['Part-time / alongside studies', 'Flexible remote hours', 'Full-time']
+        && textField(a.name, 100) && textField(a.city, 100)
+        && textField(a.education, 250) && textField(a.about, 3000)
+        && a.email is string && a.email.size() <= 254 && a.email == a.email.lower()
+        && a.email.matches('^[a-z0-9._%+\\x27-]+@[a-z0-9.-]+[.][a-z]{2,63}$')
+        && a.phone is string && a.phone.size() <= 25
+        && a.phone.matches('^[+]?([ .()-]*[0-9]){8,15}[ .()-]*$')
+        && a.resumeLink is string && a.resumeLink.size() <= 2048
+        && (a.resumeLink == '' || a.resumeLink.matches('^https://(drive|docs)[.]google[.]com/[^\\s]+$'))
+        && a.links is string && a.links.size() <= 2048
+        && (a.links == '' || a.links.matches('^https://[a-zA-Z0-9.-]+[.][a-zA-Z]{2,63}([/?#][^\\s]*)?$'));
+    }
+
+    match /applications/{applicationId} {
+      allow create: if validApplication(request.resource.data)
+        && applicationId == request.resource.data.email + '__' + request.resource.data.roleKey
+        && !legacyApplicationHasSameRole(request.resource.data.email, request.resource.data.role);
+      allow read, delete: if isAdmin();
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['status','reviewNotes','updatedAt'])
+          .hasOnly(['status', 'reviewNotes', 'updatedAt'])
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.reviewNotes is string
+        && request.resource.data.reviewNotes.size() <= 5000
         && request.resource.data.status in ['pending','shortlisted','accepted','rejected'];
-      allow delete: if isAdmin();
     }
   }
 }

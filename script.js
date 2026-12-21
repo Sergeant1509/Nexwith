@@ -78,12 +78,95 @@ function prepareMessage(event, subject, body) {
       reviews.hidden = false;
     }
   }
-  $('#review-form')?.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const consent = data.has('publish') ? 'I give permission to publish my quote, name and attribution.' : 'Private feedback only. Do not publish.';
-    prepareMessage(event, 'Nexwith project feedback', [data.get('name'), data.get('byline'), data.get('quote'), consent].join('\n\n'));
-  });
+  const reviewForm = $('#review-form');
+  if (reviewForm) {
+    const dialog = $('#feedback');
+    const language = $('#review-language');
+    const consent = reviewForm.elements.publish;
+    const preview = $('#quote-preview');
+    const fields = reviewForm.elements;
+    const copy = {
+      en: {
+        title: 'How did it go?', name: 'Your name', byline: 'Role or business',
+        question: 'What did we work on together?',
+        prompt: 'What changed in your day-to-day work? What could we improve?',
+        permission: 'Nexwith may publish my feedback with my name and role or business.',
+        send: 'Prepare email', notice: 'Send the draft in your email app. Your feedback stays private unless you give permission above.',
+        ready: 'Send the draft in your email app. If it didn’t open, email nexwith@gmail.com.',
+        required: 'Please fill out this field.', preview: 'Your testimonial preview'
+      },
+      mixed: {
+        title: 'Project kaisa raha?', name: 'Aapka naam', byline: 'Aapka role ya business',
+        question: 'Humne saath mein kis project par kaam kiya?',
+        prompt: 'Aapki daily routine mein kya change aaya? Hum kya better kar sakte hain?',
+        permission: 'Nexwith mera feedback mere naam aur role ya business ke saath publish kar sakta hai.',
+        send: 'Email draft banayein', notice: 'Draft apni email app se send karein. Permission ke bina feedback private rahega.',
+        ready: 'Apni email app se draft send karein. App nahi khuli? nexwith@gmail.com par email karein.',
+        required: 'Ye field fill karein.', preview: 'Aapke testimonial ka preview'
+      },
+      hi: {
+        title: 'Anubhav kaisa raha?', name: 'Aapka naam', byline: 'Aapka pad ya kaarobaar',
+        question: 'Humne milkar kya kaam kiya?',
+        prompt: 'Roz ke kaam mein kya farq pada? Humein kya sudhaarna chahiye?',
+        permission: 'Nexwith meri raay mere naam aur pad ya kaarobaar ke saath saajha kar sakta hai.',
+        send: 'Email taiyaar karein', notice: 'Apne email se sandesh bhejein. Aapki anumati ke bina hum aapki raay saajha nahi karenge.',
+        ready: 'Ab apne email se sandesh bhejein. Agar sandesh na khule toh nexwith@gmail.com par likhein.',
+        required: 'Kripya yahaan likhein.', preview: 'Aapki raay aise dikhegi'
+      }
+    };
+    const status = reviewForm.querySelector('[role="status"]');
+    function updatePreview() {
+      const quote = fields.quote.value.trim();
+      preview.hidden = !consent.checked || !quote;
+      preview.querySelector('blockquote').textContent = preview.hidden ? '' : '“' + quote + '”';
+      preview.querySelector('figcaption').textContent = preview.hidden ? '' :
+        [fields.namedItem('name').value.trim(), fields.byline.value.trim()].filter(Boolean).join(' · ');
+    }
+    function changeLanguage() {
+      const words = copy[language.value];
+      dialog.lang = language.value === 'en' ? 'en' : 'hi-Latn';
+      for (const node of dialog.querySelectorAll('[data-copy]')) node.textContent = words[node.dataset.copy];
+      fields.quote.placeholder = words.prompt;
+      for (const input of reviewForm.querySelectorAll('[required]')) input.setCustomValidity('');
+      status.textContent = words.notice;
+    }
+    language.addEventListener('change', changeLanguage);
+    reviewForm.addEventListener('input', event => {
+      event.target.setCustomValidity('');
+      status.textContent = copy[language.value].notice;
+      updatePreview();
+    });
+    reviewForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const words = copy[language.value];
+      for (const field of reviewForm.querySelectorAll('[required]')) {
+        if (field.value.trim()) continue;
+        field.setCustomValidity(words.required);
+        field.reportValidity();
+        return;
+      }
+      const permission = consent.checked ?
+        'I give permission to publish my quote, name and attribution.' : 'Private feedback only. Do not publish.';
+      prepareMessage(event, 'Nexwith project feedback', [
+        language.selectedOptions[0].textContent, fields.namedItem('name').value.trim(),
+        fields.byline.value.trim(), fields.quote.value.trim(), permission
+      ].join('\n\n'));
+      status.textContent = words.ready;
+    });
+    function openFeedback() {
+      if (location.hash === '#feedback' && !dialog.open) dialog.showModal();
+    }
+    window.addEventListener('hashchange', openFeedback);
+    dialog.addEventListener('close', () => {
+      if (location.hash === '#feedback') history.replaceState(history.state, '', location.pathname + location.search);
+      reviewForm.reset();
+      changeLanguage();
+      updatePreview();
+    });
+    changeLanguage();
+    updatePreview();
+    openFeedback();
+  }
 
   const choices = document.querySelectorAll('.switch button');
   function choosePlan(active) {

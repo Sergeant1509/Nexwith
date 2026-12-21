@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'none'; frame-src 'none'; form-action mailto:">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>Restaurant OS by Nexwith — QR menus, orders and billing</title>
@@ -13,11 +14,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/nexwith-symbol.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.png">
-  <link rel="preload" href="/assets/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=261221">
+  <link rel="preload" href="/assets/studio-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/studio.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/editorial.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=261222-glass1">
 
-  <script defer src="/script.js?v=261221"></script>
+  <script defer src="/script.js?v=261222-glass1"></script>
   <script defer src="/restaurant.js?v=261221"></script>
 </head>
 <body id="top">
@@ -41,8 +43,8 @@
   <main id="main">
     <section class="section shell product-intro">
       <div>
-        <p class="label">Nexwith Restaurant OS</p>
-        <h1>From QR menu<br>to <span>final bill.</span></h1>
+        <p class="studio-tag"><svg class="burst" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M20 1v38" transform="rotate(0.0 20 20)"/><path d="M20 1v38" transform="rotate(22.5 20 20)"/><path d="M20 1v38" transform="rotate(45.0 20 20)"/><path d="M20 1v38" transform="rotate(67.5 20 20)"/><path d="M20 1v38" transform="rotate(90.0 20 20)"/><path d="M20 1v38" transform="rotate(112.5 20 20)"/><path d="M20 1v38" transform="rotate(135.0 20 20)"/><path d="M20 1v38" transform="rotate(157.5 20 20)"/></svg>Nexwith Restaurant OS</p>
+        <h1>From QR menu<br><span>to final bill.</span></h1>
         <p class="lede">Let guests order from their phones while your kitchen and floor team follow the same order, table by table.</p>
         <div class="actions"><a class="btn" href="#product-enquiry">Plan your setup <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a><a class="text-link" href="#capabilities">See features <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a></div>
       </div>

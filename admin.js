@@ -1,20 +1,25 @@
+import {safeLink, validEmail} from "./application-fields.mjs";
+import {encryptCSV, decryptCSV, toCSV, toExcel, maxFileSize} from "./export-tools.mjs";
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {getFirestore,collection,onSnapshot,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {initializeAuth,browserSessionPersistence,browserPopupRedirectResolver,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyD3rHEGsWneMRHmxSXuWtr8m9wI9zqWS_o",authDomain:"nexwith.firebaseapp.com",projectId:"nexwith",storageBucket:"nexwith.firebasestorage.app",messagingSenderId:"1005475953246",appId:"1:1005475953246:web:72297b71a5f4c1e83e92cf",measurementId:"G-DZHN68V657"};
-const ADMIN_EMAILS=["nexwith@gmail.com","abhijeet.gautam1509@gmail.com","paarijaat366@gmail.com"];
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app),provider=new GoogleAuthProvider();
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=initializeAuth(app, {persistence: browserSessionPersistence, popupRedirectResolver: browserPopupRedirectResolver}),provider=new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 const $=s=>document.querySelector(s),loginView=$("#login-view"),workspace=$("#admin-shell"),dashboard=$("#dashboard-view");
 let applications=[],selected=null,unsubscribe=null;
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dateValue=v=>v?.toDate?v.toDate():v?.seconds?new Date(v.seconds*1000):v?new Date(v):null;
+const dateValue = value => {
+ if (typeof value?.toDate === 'function') return value.toDate();
+ if (Number.isFinite(value?.seconds)) return new Date(value.seconds * 1000);
+ return typeof value === 'string' || Number.isFinite(value) ? new Date(value) : null;
+};
 const timeValue=v=>{const d=dateValue(v);return d instanceof Date&&!Number.isNaN(d.getTime())?d.getTime():0};
 const fmt=v=>{const d=dateValue(v);return d instanceof Date&&!Number.isNaN(d.getTime())?d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—"};
-const safeUrl=v=>{try{const s=String(v||"").trim();if(!s)return "";const u=new URL(/^https?:\/\//i.test(s)?s:"https://"+s);return u.protocol==="https:"||u.protocol==="http:"?u.href:""}catch{return ""}};
 function showLogin(message=""){loginView.hidden=false;workspace.hidden=true;$("#login-error").textContent=message;}
 function showWorkspace(){loginView.hidden=true;workspace.hidden=false;dashboard.hidden=false;$("#signout-top").hidden=false;}
 function emailLink(a,status){
+ if(!validEmail(a.email)) return alert("This application has no valid email address.");
  const subject=status==="accepted"?"Nexwith application — Accepted":status==="rejected"?"Update on your Nexwith application":"Your Nexwith application";
  let body="Hello "+(a.name||"there")+",\n\nThank you for your application to Nexwith.\n\nRegards,\nNexwith Team";
  if(status==="accepted")body="Hello "+(a.name||"there")+",\n\nThank you for applying to Nexwith. We are pleased to inform you that your application has been accepted. We will contact you with the next steps shortly.\n\nRegards,\nNexwith Team";
@@ -39,53 +44,234 @@ function render(){
 function openReview(id){
  selected=applications.find(a=>a.id===id);if(!selected)return;
  $("#detail-name").textContent=selected.name||"Applicant";$("#detail-meta").textContent=[selected.city,selected.role,fmt(selected.createdAt)].filter(Boolean).join(" · ");
- const resume=safeUrl(selected.resumeLink),portfolio=safeUrl(selected.links);
- const rows=[["Email",selected.email],["Phone",selected.phone],["City",selected.city],["Education",selected.education],["Opportunity",selected.role],["Availability",selected.availability],["Resume",resume?'<a href="'+esc(resume)+'" target="_blank" rel="noopener noreferrer">Open resume ↗</a>':"Not provided or invalid link"],["Portfolio / LinkedIn",portfolio?'<a href="'+esc(portfolio)+'" target="_blank" rel="noopener noreferrer">Open link ↗</a>':"Not provided or invalid link"],["About applicant",selected.about||"—"]];
+ const resume=safeLink(selected.resumeLink,true),portfolio=safeLink(selected.links);
+ const rows=[["Email",selected.email],["Phone",selected.phone],["City",selected.city],["Education",selected.education],["Opportunity",selected.role],["Availability",selected.availability],["Resume",resume?'<a href="'+esc(resume)+'" target="_blank" rel="noopener noreferrer">Open resume ↗</a>':"Not provided or invalid link"],["Portfolio / LinkedIn",portfolio?'<a href="'+esc(portfolio)+'" target="_blank" rel="noopener noreferrer">'+esc(new URL(portfolio).hostname)+' ↗</a>':"Not provided or invalid link"],["About applicant",selected.about||"—"]];
  $("#detail-content").innerHTML=rows.map(([k,v])=>'<div class="detail-item '+(k==="About applicant"?"full":"")+'"><label>'+esc(k)+'</label><div>'+(["Resume","Portfolio / LinkedIn"].includes(k)?v:esc(v))+'</div></div>').join("");
  $("#review-status").value=selected.status||"pending";$("#review-notes").value=selected.reviewNotes||"";$("#review-feedback").textContent="";$("#review-dialog").showModal();
 }
 $("#save-review").addEventListener("click",async()=>{
- if(!selected)return;const button=$("#save-review"),status=$("#review-status").value,reviewNotes=$("#review-notes").value.trim();button.disabled=true;
- try{await updateDoc(doc(db,"applications",selected.id),{status,reviewNotes,updatedAt:serverTimestamp()});$("#review-feedback").textContent="Review saved.";}
- catch(e){console.error(e);$("#review-feedback").textContent="Could not save. Check Firestore security rules.";}
+ if(!selected || workspace.hidden)return; const target=selected;const button=$("#save-review"),status=$("#review-status").value,reviewNotes=$("#review-notes").value.trim();button.disabled=true;
+ try{await updateDoc(doc(db,"applications",selected.id),{status,reviewNotes,updatedAt:serverTimestamp()});if(selected===target)$("#review-feedback").textContent="Review saved.";}
+ catch{if(selected===target)$("#review-feedback").textContent="Could not save. Check Firestore security rules.";}
  finally{button.disabled=false;}
 });
 $("#email-applicant").addEventListener("click",()=>{if(selected)emailLink(selected,$("#review-status").value);});
 function exportRows(){return applications.map(a=>({"Name":a.name||"","Email":a.email||"","Phone":a.phone||"","City":a.city||"","Education":a.education||"","Opportunity":a.role||"","Availability":a.availability||"","About":a.about||"","Resume link":a.resumeLink||"","Portfolio / LinkedIn":a.links||"","Status":a.status||"pending","Review notes":a.reviewNotes||"","Submitted":fmt(a.createdAt)}));}
-$("#export-csv").addEventListener("click",()=>{
- if(!applications.length)return alert("No applications to export.");const rows=exportRows(),keys=Object.keys(rows[0]);
- const csv=[keys,...rows.map(r=>keys.map(k=>r[k]))].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
- const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="nexwith-applications-"+new Date().toISOString().slice(0,10)+".csv";a.click();URL.revokeObjectURL(url);
+const exportDialog = $('#export-dialog');
+const exportForm = $('#export-form');
+const format = $('#export-format');
+const password = $('#export-password');
+const repeat = $('#export-repeat');
+const fileInput = $('#export-file');
+const download = $('#run-export');
+let unlocking = false, task = 0;
+
+function resetExport() {
+  ++task;
+  exportForm.reset();
+  password.value = repeat.value = fileInput.value = '';
+  $('#export-error').textContent = '';
+  fileInput.disabled = format.disabled = password.disabled = repeat.disabled = download.disabled = false;
+}
+
+function configureExport() {
+  const encrypted = !unlocking && format.value === 'encrypted';
+  $('#export-heading').textContent = unlocking ? 'Unlock a file' : 'Export applications';
+  $('#format-field').hidden = format.disabled = unlocking;
+  $('#file-field').hidden = fileInput.disabled = !unlocking;
+  $('#confirmation-field').hidden = repeat.disabled = !encrypted;
+  $('#password-field').hidden = password.disabled = !encrypted && !unlocking;
+  password.value = repeat.value = '';
+  $('#export-error').textContent = '';
+  $('#export-help').textContent = unlocking
+    ? 'This browser will save a readable CSV. Keep the downloaded copy private.'
+    : encrypted
+      ? 'Use a unique passphrase and store it safely. Use “Unlock file” here to open your CSV. A lost passphrase cannot be recovered.'
+      : 'Anyone with this file can read all applicant details and internal notes. Only save it on a trusted device.';
+  download.textContent = unlocking ? 'Unlock and download CSV' :
+    encrypted ? 'Download encrypted CSV' : 'Download unencrypted ' + format.value.toUpperCase();
+}
+
+function openExport(unlock) {
+  if (workspace.hidden) return;
+  resetExport();
+  unlocking = unlock;
+  configureExport();
+  exportDialog.showModal();
+}
+$('#open-export').addEventListener('click', () => openExport(false));
+$('#unlock-export').addEventListener('click', () => openExport(true));
+$('#close-export').addEventListener('click', () => exportDialog.close());
+exportDialog.addEventListener('close', resetExport);
+format.addEventListener('change', configureExport);
+
+function saveFile(blob, extension) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.download = 'nexwith-applications-' + new Date().toISOString().slice(0,10) + '.' + extension;
+  a.href = url;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+exportForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (workspace.hidden || !exportDialog.open || download.disabled) return;
+  const error = $('#export-error');
+  error.textContent = '';
+  const secret = password.value;
+  if (!password.disabled && secret.trim().length < 14) {
+    error.textContent = 'Choose a passphrase of at least 14 characters.';
+    return;
+  }
+  if (!repeat.disabled && secret !== repeat.value) {
+    error.textContent = 'The passphrases do not match.';
+    return;
+  }
+  if (!unlocking && !applications.length) {
+    error.textContent = 'There are no applications to export.';
+    return;
+  }
+  const job = ++task, current = () => job === task && exportDialog.open && !workspace.hidden;
+  const file = fileInput.files[0];
+  const choice = format.value;
+  const label = download.textContent;
+  const controls = [...exportForm.elements].filter(el => !el.disabled);
+  controls.forEach(el => el.disabled = true);
+  download.textContent = 'Preparing file…';
+  password.value = repeat.value = '';
+  try {
+    let blob, extension = choice;
+    if (unlocking) {
+      if (!file || file.size > maxFileSize) throw new Error('Invalid export');
+      const bytes = await decryptCSV(new Uint8Array(await file.arrayBuffer()), secret);
+      blob = new Blob([bytes], {type:'text/csv;charset=utf-8'});
+      bytes.fill(0);
+      extension = 'csv';
+    } else {
+      const rows = exportRows();
+      const fields = Object.keys(rows[0]);
+      const table = [fields, ...rows.map(row => fields.map(key => row[key]))];
+      if (choice === 'encrypted') {
+        const bytes = await encryptCSV(toCSV(table), secret);
+        blob = new Blob([bytes], {type:'application/octet-stream'});
+        extension = 'nxcsv';
+      } else if (choice === 'csv') {
+        blob = new Blob([toCSV(table)], {type:'text/csv;charset=utf-8'});
+      } else {
+        blob = toExcel(table);
+      }
+    }
+    if (current()) {
+      saveFile(blob, extension);
+      exportDialog.close();
+    }
+  } catch {
+    if (current()) error.textContent = unlocking
+      ? 'Unable to unlock this file. Check the passphrase and use the original .nxcsv file.'
+      : 'Export failed. Check that you are using HTTPS and that the encrypted CSV is under 32 MB.';
+  } finally {
+    if (current()) {
+      controls.forEach(el => el.disabled = false);
+      download.textContent = label;
+    }
+  }
 });
-$("#export-xlsx").addEventListener("click",()=>{
- if(!applications.length)return alert("No applications to export.");if(!window.XLSX)return alert("Excel export library did not load. Use CSV export instead.");
- const sheet=XLSX.utils.json_to_sheet(exportRows()),book=XLSX.utils.book_new();XLSX.utils.book_append_sheet(book,sheet,"Applications");XLSX.writeFile(book,"nexwith-applications-"+new Date().toISOString().slice(0,10)+".xlsx");
-});
+
 ["#search-input","#status-filter","#role-filter","#sort-filter"].forEach(s=>$(s).addEventListener("input",render));
 $("#google-login").addEventListener("click",async()=>{
  const button=$("#google-login");button.disabled=true;button.textContent="Opening Google sign-in…";$("#login-error").textContent="";
  try{await signInWithPopup(auth,provider);}
  catch(e){
-  console.error("Nexwith admin Google sign-in:",e);
-  const messages={"auth/unauthorized-domain":"Add nexwith.vercel.app to Firebase Authentication → Settings → Authorized domains.","auth/popup-blocked":"Your browser blocked the Google sign-in popup. Allow pop-ups for nexwith.vercel.app and retry.","auth/popup-closed-by-user":"The Google sign-in window was closed before authentication completed.","auth/operation-not-allowed":"Google sign-in is disabled. Enable the Google provider in Firebase Authentication.","auth/network-request-failed":"Network request failed. Check your connection and retry."};
-  $("#login-error").textContent=messages[e.code]||("Google sign-in failed ("+(e.code||"unknown")+"). "+(e.message||"Please retry."));
- }finally{button.disabled=false;button.innerHTML='Continue with Google <span>↗</span>';}
-});
-function startRealtime(){
- if(unsubscribe)unsubscribe();
- unsubscribe=onSnapshot(collection(db,"applications"),snap=>{applications=snap.docs.map(d=>({id:d.id,...d.data()}));$("#sync-state").textContent="● Live · synced";render();},e=>{console.error("Firestore listener:",e);$("#sync-state").textContent="Connection error";$("#applications-body").innerHTML='<tr><td colspan="6" class="empty-cell">Could not read applications. Check Firestore rules and administrator access.</td></tr>';});
-}
-$("#signout-top").addEventListener("click",()=>signOut(auth));
-onAuthStateChanged(auth,user=>{
- if(user&&ADMIN_EMAILS.includes((user.email||"").toLowerCase())){showWorkspace();startRealtime();}
- else{
-  if(unsubscribe){unsubscribe();unsubscribe=null;}
-  if(user)signOut(auth).catch(console.error);
-  $("#signout-top").hidden=true;$("#sync-state").textContent="Signed out";
-  showLogin(user?"This Google account is not authorized for Nexwith administration.":"");
- }
-});
 
+  const messages={"auth/unauthorized-domain":"Add nexwith.vercel.app to Firebase Authentication → Settings → Authorized domains.","auth/popup-blocked":"Your browser blocked the Google sign-in popup. Allow pop-ups for nexwith.vercel.app and retry.","auth/popup-closed-by-user":"The Google sign-in window was closed before authentication completed.","auth/operation-not-allowed":"Google sign-in is disabled. Enable the Google provider in Firebase Authentication.","auth/network-request-failed":"Network request failed. Check your connection and retry."};
+  $("#login-error").textContent=messages[e.code]||"Google sign-in failed. Please try again.";
+ }finally{button.disabled=!!auth.currentUser;button.innerHTML='Continue with Google <span>↗</span>';}
+});
+let generation = 0, signOutMessage = '';
+const loginButton = $('#google-login');
+
+function clearWorkspace() {
+  ++generation;
+  unsubscribe?.();
+  unsubscribe = null;
+  applications = [];
+  selected = null;
+  workspace.hidden = dashboard.hidden = $('#signout-top').hidden = true;
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  resetExport();
+  for (const id of ['applications-body','detail-name','detail-meta','detail-content','review-feedback','sync-state','results-count']) {
+    $('#' + id).replaceChildren();
+  }
+  for (const status of ['total', 'accepted', 'rejected', 'pending']) $('#' + status + '-count').textContent = '0';
+  $('#search-input').value = $('#review-notes').value = '';
+  $('#role-filter').replaceChildren(new Option('All opportunities', 'all'));
+  for (const id of ['review-status','status-filter','sort-filter']) $('#' + id).selectedIndex = 0;
+}
+
+async function leave(message = '') {
+  clearWorkspace();
+  signOutMessage = message;
+  showLogin(message);
+  loginButton.disabled = true;
+  try {
+    await signOut(auth);
+  } catch {
+    showLogin('Sign-out failed. Close this tab before leaving the device.');
+  }
+}
+
+$('#signout-top').addEventListener('click', () => leave());
+window.addEventListener('pagehide', clearWorkspace);
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+
+onAuthStateChanged(auth, async user => {
+  clearWorkspace();
+  const session = generation;
+  if (!user) {
+    showLogin(signOutMessage);
+    signOutMessage = '';
+    loginButton.disabled = false;
+    return;
+  }
+  loginButton.disabled = true;
+  showLogin('Checking administrator access…');
+  const denied = 'This account cannot access Nexwith recruitment.';
+  try {
+    const token = await user.getIdTokenResult();
+    if (session !== generation) return;
+    if (!user.emailVerified || token.signInProvider !== 'google.com') return leave(denied);
+    // Firestore authorises the query. A cached response cannot open the workspace.
+    unsubscribe = onSnapshot(collection(db, 'applications'), {includeMetadataChanges: true}, snap => {
+      if (generation !== session || auth.currentUser?.uid !== user.uid) return;
+      if (snap.metadata.fromCache) {
+        if (!workspace.hidden) $('#sync-state').textContent = 'Offline · awaiting sync';
+        else showLogin('Waiting for a secure connection…');
+        return;
+      }
+      applications = snap.docs.map(item => {
+        const record = item.data();
+        const values = {};
+        for (const key of ['name','email','phone','city','education','role','availability','about','resumeLink','links','reviewNotes']) {
+          values[key] = typeof record[key] === 'string' ? record[key] : '';
+        }
+        values.status = ['accepted','rejected','shortlisted'].includes(record.status) ? record.status : 'pending';
+        return {...values, createdAt: record.createdAt, id: item.id};
+      });
+      if (selected && !applications.some(a => a.id === selected.id)) {
+        selected = null;
+        $('#review-dialog').close();
+      }
+      render();
+      $('#sync-state').textContent = snap.metadata.hasPendingWrites ? 'Saving…' : '● Live · synced';
+      showWorkspace();
+    }, error => {
+      if (generation === session) leave(error.code === 'permission-denied' ? denied : 'Connection failed. Sign in again.');
+    });
+  } catch {
+    if (generation === session) leave('Could not verify your sign-in. Please retry.');
+  }
+});
 
 /* Keep the workspace navigation state in sync with the selected section. */
 const workspaceLinks=[...document.querySelectorAll(".sidebar .side-link")];

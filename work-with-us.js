@@ -1,3 +1,4 @@
+import {validEmail, safeLink} from "./application-fields.mjs";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
   getFirestore,
@@ -100,9 +101,27 @@ document.querySelectorAll("[data-role]").forEach(link => {
 
 form?.addEventListener("submit", async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
+  if (submitButton.disabled || !form.reportValidity()) return;
 
   const values = Object.fromEntries(new FormData(form).entries());
+  for (const [field, value] of Object.entries(values)) {
+    const input = form.elements.namedItem(field);
+    const text = value.trim();
+    let message = '';
+    if (input.required && !text) message = 'Please fill out this field.';
+    else if (field === 'email' && !validEmail(text)) message = 'Enter a valid email address.';
+    else if (field === 'resumeLink' && text && !safeLink(text, true)) {
+      message = 'Use a shared HTTPS link from drive.google.com or docs.google.com.';
+    } else if (field === 'links' && text && !safeLink(text)) {
+      message = 'Enter a full HTTPS link to your portfolio or profile.';
+    }
+    if (message) {
+      input.setCustomValidity(message);
+      input.addEventListener('input', () => input.setCustomValidity(''), {once: true});
+      input.reportValidity();
+      return;
+    }
+  }
   const application = {
     name: values.name.trim(),
     email: values.email.trim().toLowerCase(),
@@ -116,8 +135,8 @@ form?.addEventListener("submit", async event => {
     compensation: "Performance-based incentives",
     availability: values.availability,
     about: values.about.trim(),
-    resumeLink: values.resumeLink.trim(),
-    links: values.links.trim(),
+    resumeLink: safeLink(values.resumeLink, true),
+    links: safeLink(values.links),
     createdAt: serverTimestamp()
   };
 
@@ -138,15 +157,14 @@ form?.addEventListener("submit", async event => {
     if (note) note.textContent = "Application submitted successfully. The Nexwith team will review your details.";
     showSuccessPopup(applicantName);
   } catch (error) {
-    console.error("Nexwith application submission failed:", error);
     if (note) note.textContent = "Please check your application or contact nexwith@gmail.com.";
 
     if (error?.code === "permission-denied") {
       showIssuePopup({
         eyebrow: "NEXWITH / APPLICATION CHECK",
-        title: "Application already received",
-        message: "An application with this email may already exist for this position.",
-        detail: "You can apply for a different Nexwith position using the same email address. If you believe this is an error, contact nexwith@gmail.com.",
+        title: "Check your application",
+        message: "Check your details and links. We can only accept one application per email for this position.",
+        detail: "If this is your first application for this role and the issue continues, contact nexwith@gmail.com.",
         icon: "↗"
       });
     } else {
