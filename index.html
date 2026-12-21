@@ -15,9 +15,9 @@
   <link rel="apple-touch-icon" href="/icon.png">
   <link rel="preload" href="/assets/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/DMSans_400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=261221">
+  <link rel="stylesheet" href="/styles.css?v=261222">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Nexwith", "url": "https://nexwith.vercel.app/", "logo": "https://nexwith.vercel.app/nexwith-logo.png", "email": "nexwith@gmail.com", "telephone": "+916306799173", "sameAs": ["https://www.instagram.com/nexwith/", "https://www.linkedin.com/company/nexwith/"]}</script>
-  <script defer src="/script.js?v=261221"></script>
+  <script defer src="/script.js?v=261222"></script>
 
 </head>
 <body id="top">
@@ -60,28 +60,50 @@
         <h2>Selected work<span>.</span></h2>
         <a href="#services" class="text-link">Explore services <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
       </div>
-      <div class="pair">
+      <div class="portfolio">
+        <button class="project" type="button" data-open="bharatforge-detail" aria-haspopup="dialog" aria-controls="bharatforge-detail">
+          <span class="cover"><img src="/assets/bharatforge.webp" width="1080" height="720" loading="lazy" alt="BharatForge schedule mockup on a tablet at a pipeline site"></span>
+          <span class="caption"><span><small>Government &nbsp; / &nbsp; Infrastructure</small><strong>BharatForge</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
+          <span class="description">Built for government infrastructure teams, BharatForge links daily site reports to project schedules and flags delays.</span>
+          <span class="award"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H3v2q0 5 5 5M18 5h3v2q0 5-5 5M12 14v5m-4 2h8"/></svg>SIH 2026 · Internal round winner</span>
+        </button>
+        <button class="project" type="button" data-open="nirnay-detail" aria-haspopup="dialog" aria-controls="nirnay-detail">
+          <span class="cover"><img src="/assets/nirnay.webp" width="1080" height="720" loading="lazy" alt="NIRNAY tender review mockup with a document and checklist"></span>
+          <span class="caption"><span><small>Government &nbsp; / &nbsp; Procurement</small><strong>NIRNAY</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
+          <span class="description">Built for government procurement teams, NIRNAY compares bid documents with tender requirements and flags missing evidence.</span>
+        </button>
         <a class="project" href="/restaurant-management">
-          <span class="cover"><img src="/assets/restaurant.webp" width="1200" height="800" loading="lazy" alt="Nexwith Restaurant OS concept mockup"></span>
-          <span class="caption"><span><small>Product demo &nbsp; / &nbsp; Hospitality</small><strong>Nexwith Restaurant OS</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
+          <span class="cover"><img src="/assets/restaurant.webp" width="1104" height="736" loading="lazy" alt="Nexwith Restaurant OS concept mockup"></span>
+          <span class="caption"><span><small>Hospitality &nbsp; / &nbsp; Product demo</small><strong>Nexwith Restaurant OS</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
           <span class="description">Guests order from a QR menu. Staff track each table from the first order to the final bill.</span>
         </a>
-        <button class="project" type="button" data-open="crm-detail" aria-haspopup="dialog">
-          <span class="cover"><img src="/assets/crm.webp" width="1200" height="800" loading="lazy" alt="Nexwith CRM concept mockup"></span>
-          <span class="caption"><span><small>In-house platform &nbsp; / &nbsp; Sales</small><strong>Nexwith CRM</strong></span><span class="round"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></span></span>
-          <span class="description">Our sales team uses one workspace to track enquiries, schedule follow-ups and review payments.</span>
-        </button>
       </div>
-      <dialog id="crm-detail" aria-labelledby="crm-title">
+      <dialog class="case-study" id="bharatforge-detail" aria-labelledby="bharatforge-title">
         <button type="button" class="round close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
-        <img src="/assets/crm.webp" alt="Concept mockup of the CRM sales overview" width="1200" height="800" loading="lazy">
+        <img src="/assets/bharatforge.webp" width="1080" height="720" loading="lazy" alt="BharatForge schedule mockup on a tablet at a pipeline site">
         <div class="dialog-body">
-          <p class="label">In-house platform</p>
-          <h2 id="crm-title">Nexwith CRM</h2>
-          <p>When a lead moves from the first call to a quote, the next person needs the context. We built a shared workspace for our outreach team and founders.</p>
-          <ul class="checks"><li>Assign leads and plan the next conversation.</li><li>Keep quotes, receipts and transaction references together.</li><li>Let founders review payments and track approvals.</li></ul>
-          <p class="note">The illustration uses sample data.</p>
-          <a class="btn" href="#contact" data-service="Web &amp; App Development">Discuss a custom CRM <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
+          <p class="label">Government &nbsp; / &nbsp; Infrastructure</p>
+          <h2 id="bharatforge-title">BharatForge</h2>
+          <p>Team InfraForge built this prototype for Oil India Limited’s Smart India Hackathon challenge, SIH26122. It helps planners compare daily progress on site with the original project schedule.</p>
+          <ul class="checks">
+            <li>Extract activities, dates and quantities from field reports.</li><li>Match each update to the relevant task in the schedule.</li><li>Flag uncertain matches for a planner to review before updating progress.</li>
+          </ul>
+          <p class="note">BharatForge won the internal round of Smart India Hackathon 2026.</p>
+          <a class="btn" href="#contact" data-service="Web &amp; App Development" data-project="BharatForge">Discuss a similar project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
+        </div>
+      </dialog>
+      <dialog class="case-study" id="nirnay-detail" aria-labelledby="nirnay-title">
+        <button type="button" class="round close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+        <img src="/assets/nirnay.webp" width="1080" height="720" loading="lazy" alt="NIRNAY tender review mockup with a document and checklist">
+        <div class="dialog-body">
+          <p class="label">Government &nbsp; / &nbsp; Procurement</p>
+          <h2 id="nirnay-title">NIRNAY</h2>
+          <p>This prototype brings each tender requirement and its supporting documents into one view. Reviewers can trace a finding back to the original bid and make the final decision themselves.</p>
+          <ul class="checks">
+            <li>Extract draft requirements from tender documents for review.</li><li>Compare bidder evidence against the rules approved for that tender.</li><li>Highlight missing information and record the reviewer’s findings.</li>
+          </ul>
+          <p class="note">The prototype supports preliminary checks. Reviewers are responsible for verifying documents and deciding eligibility.</p>
+          <a class="btn" href="#contact" data-service="Web &amp; App Development" data-project="NIRNAY">Discuss a similar project <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-up-right"/></svg></a>
         </div>
       </dialog>
       <div id="testimonials" hidden>

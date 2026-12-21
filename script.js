@@ -111,7 +111,7 @@ function prepareMessage(event, subject, body) {
       clearChoice();
       service.value = link.dataset.service;
       if (link.dataset.package) prefix = "I’m interested in the " + link.dataset.package + " package.";
-      if (link.closest('#crm-detail')) prefix = "I’d like to discuss a custom CRM.";
+      if (link.dataset.project) prefix = `I’d like to discuss a project similar to ${link.dataset.project}.`;
       if (prefix) message.value = prefix + (message.value ? '\n\n' + message.value : '');
     });
   });
