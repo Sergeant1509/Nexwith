@@ -157,14 +157,14 @@ form?.addEventListener("submit", async event => {
     if (note) note.textContent = "Application submitted successfully. The Nexwith team will review your details.";
     showSuccessPopup(applicantName);
   } catch (error) {
-    if (note) note.textContent = "Please check your application or contact nexwith@gmail.com.";
+    if (note) note.textContent = "Please check your application or contact contact@nexwith.in.";
 
     if (error?.code === "permission-denied") {
       showIssuePopup({
         eyebrow: "NEXWITH / APPLICATION CHECK",
         title: "Check your application",
         message: "Check your details and links. We can only accept one application per email for this position.",
-        detail: "If this is your first application for this role and the issue continues, contact nexwith@gmail.com.",
+        detail: "If this is your first application for this role and the issue continues, contact contact@nexwith.in.",
         icon: "↗"
       });
     } else {
@@ -172,7 +172,7 @@ form?.addEventListener("submit", async event => {
         eyebrow: "NEXWITH / QUICK PAUSE",
         title: "That didn't go through.",
         message: "Your application hasn't been submitted yet.",
-        detail: "Please try again in a moment. If the issue continues, contact us at nexwith@gmail.com.",
+        detail: "Please try again in a moment. If the issue continues, contact us at contact@nexwith.in.",
         icon: "!"
       });
     }

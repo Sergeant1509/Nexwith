@@ -6,10 +6,10 @@ function prepareMessage(event, subject, body) {
   const status = event.currentTarget.querySelector('[role="status"]');
   if (event.submitter?.value === 'whatsapp') {
     window.open('https://wa.me/916306799173?text=' + encodeURIComponent(subject + '\n\n' + body), '_blank', 'noopener,noreferrer');
-    status.textContent = 'Send the prepared message in WhatsApp. If it didn’t open, you can also email nexwith@gmail.com.';
+    status.textContent = 'Send the prepared message in WhatsApp. If it didn’t open, you can also email contact@nexwith.in.';
   } else {
-    status.textContent = 'Send the draft in your email app. If it didn’t open, email nexwith@gmail.com directly.';
-    location.href = 'mailto:nexwith@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    status.textContent = 'Send the draft in your email app. If it didn’t open, email contact@nexwith.in directly.';
+    location.href = 'mailto:contact@nexwith.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 }
 
@@ -46,7 +46,7 @@ function prepareMessage(event, subject, body) {
   if ($('#apply-form')) {
     setTimeout(() => {
       if ($('#application-note').textContent.includes('Loading the application')) {
-        $('#application-note').textContent = 'The application service could not load. Refresh the page or contact nexwith@gmail.com.';
+        $('#application-note').textContent = 'The application service could not load. Refresh the page or contact contact@nexwith.in.';
       }
     }, 9000);
   }
@@ -92,7 +92,7 @@ function prepareMessage(event, subject, body) {
         prompt: 'What changed in your day-to-day work? What could we improve?',
         permission: 'Nexwith may publish my feedback with my name and role or business.',
         send: 'Prepare email', notice: 'Send the draft in your email app. Your feedback stays private unless you give permission above.',
-        ready: 'Send the draft in your email app. If it didn’t open, email nexwith@gmail.com.',
+        ready: 'Send the draft in your email app. If it didn’t open, email contact@nexwith.in.',
         required: 'Please fill out this field.', preview: 'Your testimonial preview'
       },
       mixed: {
@@ -101,7 +101,7 @@ function prepareMessage(event, subject, body) {
         prompt: 'Aapki daily routine mein kya change aaya? Hum kya better kar sakte hain?',
         permission: 'Nexwith mera feedback mere naam aur role ya business ke saath publish kar sakta hai.',
         send: 'Email draft banayein', notice: 'Draft apni email app se send karein. Permission ke bina feedback private rahega.',
-        ready: 'Apni email app se draft send karein. App nahi khuli? nexwith@gmail.com par email karein.',
+        ready: 'Apni email app se draft send karein. App nahi khuli? contact@nexwith.in par email karein.',
         required: 'Ye field fill karein.', preview: 'Aapke testimonial ka preview'
       },
       hi: {
@@ -110,7 +110,7 @@ function prepareMessage(event, subject, body) {
         prompt: 'Roz ke kaam mein kya farq pada? Humein kya sudhaarna chahiye?',
         permission: 'Nexwith meri raay mere naam aur pad ya kaarobaar ke saath saajha kar sakta hai.',
         send: 'Email taiyaar karein', notice: 'Apne email se sandesh bhejein. Aapki anumati ke bina hum aapki raay saajha nahi karenge.',
-        ready: 'Ab apne email se sandesh bhejein. Agar sandesh na khule toh nexwith@gmail.com par likhein.',
+        ready: 'Ab apne email se sandesh bhejein. Agar sandesh na khule toh contact@nexwith.in par likhein.',
         required: 'Kripya yahaan likhein.', preview: 'Aapki raay aise dikhegi'
       }
     };
