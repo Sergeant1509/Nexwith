@@ -60,7 +60,7 @@ function prepareMessage(event, subject, body) {
   });
   document.querySelectorAll('dialog').forEach(dialog => {
     dialog.addEventListener('click', event => {
-      if (event.target === dialog || event.target.closest('[data-close], a[href^="#"]')) dialog.close();
+      if (event.target === dialog || event.target.closest('[data-close], a[href]')) dialog.close();
     });
   });
 
@@ -153,19 +153,16 @@ function prepareMessage(event, subject, body) {
       ].join('\n\n'));
       status.textContent = words.ready;
     });
-    function openFeedback() {
-      if (location.hash === '#feedback' && !dialog.open) dialog.showModal();
-    }
-    window.addEventListener('hashchange', openFeedback);
     dialog.addEventListener('close', () => {
-      if (location.hash === '#feedback') history.replaceState(history.state, '', location.pathname + location.search);
+      if (location.pathname === dialog.dataset.route) {
+        history.replaceState(history.state, '', document.body.dataset.route + location.search);
+      }
       reviewForm.reset();
       changeLanguage();
       updatePreview();
     });
     changeLanguage();
     updatePreview();
-    openFeedback();
   }
 
   const choices = document.querySelectorAll('.switch button');
@@ -204,4 +201,53 @@ function prepareMessage(event, subject, body) {
     prepareMessage(event, 'Nexwith enquiry — ' + data.service,
       [data.name, data.email, data.phone, '', data.message].join('\n'));
   });
+
+  // Only intercept links within this document. Keep form values and selections intact.
+  const routes = new Map(Array.from(document.querySelectorAll('[data-route]'),
+    element => [element.dataset.route, element]));
+  function showSection(target, behavior) {
+    const feedback = $('#feedback');
+    if (feedback && target === feedback) {
+      if (!feedback.open) feedback.showModal();
+      return;
+    }
+    if (feedback?.open) feedback.close();
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({behavior, block: 'start'});
+  }
+
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || link.origin !== location.origin ||
+        link.search || link.hash || !routes.has(link.pathname)) return;
+    event.preventDefault();
+    if (link.hasAttribute('data-skip')) {
+      showSection($('#main'), 'instant');
+      return;
+    }
+    if (location.pathname !== link.pathname || location.hash) {
+      history.pushState(null, '', link.pathname + location.search);
+    }
+    showSection(routes.get(link.pathname), 'auto');
+  });
+
+  function followLocation() {
+    let target = routes.get(location.pathname);
+    // Existing bookmarks, including /careers#apply and /#feedback.
+    if (location.hash) {
+      const old = document.getElementById(location.hash.slice(1));
+      if (!old) return;
+      target = old.id === 'home' ? document.body : old;
+      if (!target.dataset.route && target.id !== 'main') return;
+      const path = target.dataset.route || document.body.dataset.route;
+      history.replaceState(history.state, '', path + location.search);
+    }
+    if (target) showSection(target, 'instant');
+  }
+  window.addEventListener('popstate', () => requestAnimationFrame(followLocation));
+  window.addEventListener('hashchange', followLocation);
+  if (location.hash || location.pathname !== document.body.dataset.route) followLocation();
 })();

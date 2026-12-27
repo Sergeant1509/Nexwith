@@ -17,7 +17,11 @@ const dateValue = value => {
 const timeValue=v=>{const d=dateValue(v);return d instanceof Date&&!Number.isNaN(d.getTime())?d.getTime():0};
 const fmt=v=>{const d=dateValue(v);return d instanceof Date&&!Number.isNaN(d.getTime())?d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"—"};
 function showLogin(message=""){loginView.hidden=false;workspace.hidden=true;$("#login-error").textContent=message;}
-function showWorkspace(){loginView.hidden=true;workspace.hidden=false;dashboard.hidden=false;$("#signout-top").hidden=false;}
+function showWorkspace(){
+ const opening=workspace.hidden;
+ loginView.hidden=true;workspace.hidden=false;dashboard.hidden=false;$("#signout-top").hidden=false;
+ if(opening) restoreWorkspaceSection();
+}
 function emailLink(a,status){
  if(!validEmail(a.email)) return alert("This application has no valid email address.");
  const subject=status==="accepted"?"Nexwith application — Accepted":status==="rejected"?"Update on your Nexwith application":"Your Nexwith application";
@@ -275,22 +279,36 @@ onAuthStateChanged(auth, async user => {
 
 /* Keep the workspace navigation state in sync with the selected section. */
 const workspaceLinks=[...document.querySelectorAll(".sidebar .side-link")];
-function setActiveWorkspaceLink(hash){
+function setActiveWorkspaceLink(id){
  workspaceLinks.forEach(link=>{
-  const active=link.getAttribute("href")===hash;
+  const active=link.dataset.section===id;
   link.classList.toggle("active",active);
   if(active)link.setAttribute("aria-current","location");
   else link.removeAttribute("aria-current");
  });
 }
-workspaceLinks.forEach(link=>link.addEventListener("click",()=>{
- setActiveWorkspaceLink(link.getAttribute("href"));
+// Keep private dashboard views on the same /admin URL and preserve the signed-in session.
+function restoreWorkspaceSection(){
+ const id=location.hash.slice(1) || history.state?.section;
+ if(!workspaceLinks.some(link=>link.dataset.section===id))return;
+ if(location.hash)history.replaceState({section:id},"",location.pathname+location.search);
+ if(workspace.hidden)return;
+ setActiveWorkspaceLink(id);
+ document.getElementById(id).scrollIntoView();
+}
+window.addEventListener("hashchange",restoreWorkspaceSection);
+restoreWorkspaceSection();
+workspaceLinks.forEach(link=>link.addEventListener("click",event=>{
+ if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+ event.preventDefault();
+ history.replaceState({section:link.dataset.section},"",location.pathname+location.search);
+ restoreWorkspaceSection();
 }));
 const workspaceSections=["#overview","#applications"].map(id=>document.querySelector(id)).filter(Boolean);
 if("IntersectionObserver" in window){
  const sectionObserver=new IntersectionObserver(entries=>{
   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-  if(visible)setActiveWorkspaceLink("#"+visible.target.id);
+  if(visible)setActiveWorkspaceLink(visible.target.id);
  },{rootMargin:"-18% 0px -62% 0px",threshold:[0,.1,.25,.5]});
  workspaceSections.forEach(section=>sectionObserver.observe(section));
 }

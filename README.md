@@ -1,24 +1,28 @@
 # Nexwith
 
-Nexwith's public website uses static HTML, CSS and JavaScript. Vercel serves the extensionless page URLs using `vercel.json` and redirects the earlier careers link.
+Nexwith's public website uses static HTML, CSS and JavaScript. Firebase Hosting serves `nexwith.in` with clean URLs. Vercel redirects the old hostname to the same paths on `nexwith.in`.
 
 ## Pages
 
 - `index.html` contains the project portfolio, services, four packages, process, FAQs and contact form.
 - `restaurant-management.html` and `restaurant.js` provide the restaurant product page and setup questionnaire.
 - `careers.html` and `work-with-us.js` handle job applications through the existing Firebase project. The admin workspace remains separate.
-- `styles.css` and `script.js` are shared by the public pages. Update their version strings across all three pages when releasing changes.
+- `styles.css` and `script.js` are shared by the public pages. Update their version strings across all public pages when releasing changes.
 - `assets/` includes the artwork, illustrative product mockups and self-hosted subsets of Inter and Playfair Display with their licences. The mockups use illustrative data.
+
+## Section links
+
+Use paths like `/services` and `/careers/apply` in links. Set `data-route` on the destination section and keep its original `id` so existing bookmarks still work. The build generates an HTML file for each section path and checks internal links. Keep asset URLs root-relative so they work at nested paths.
 
 ## Feedback and testimonials
 
-Share [the feedback form](https://nexwith.vercel.app/#feedback) with clients. English, Hinglish and Hindi in Roman script are available. The form prepares an email to Nexwith. Clients choose whether to allow publication. Feedback is never published automatically.
+Share [the feedback form](https://nexwith.in/feedback) with clients. English, Hinglish and Hindi in Roman script are available. The form prepares an email to Nexwith. Clients choose whether to allow publication. Feedback is never published automatically.
 
 After confirming consent and wording, add an object with the three string fields `quote`, `name` and `byline` to `testimonials` in `script.js`. Use the approved role or business as the byline. Store only approved public information in this repository. The section stays hidden while the list is empty.
 
 ## Preview and checks
 
-Run `node --test tests/security.test.mjs` and `node build.mjs` with Node 22 or later. Only the allowlisted files in `dist/` go to Vercel. Use `npx vercel dev` to emulate clean URLs and headers. Check phone and desktop layouts, project dialogs, pricing selection, the restaurant questionnaire and the Careers form. Use a test Firebase project for submission tests.
+Run `node --test tests/security.test.mjs` and `node build.mjs` with Node 22 or later. Deploy the generated `dist/` directory with clean URLs enabled. Use `npx vercel dev` to emulate clean URLs and headers. Check phone and desktop layouts, project dialogs, pricing selection, the restaurant questionnaire and the Careers form. Use a test Firebase project for submission tests.
 
 Enquiry buttons prepare messages for email or WhatsApp. Visitors send them in their chosen app. No lead storage or automatic sending is configured for these enquiries.
 
