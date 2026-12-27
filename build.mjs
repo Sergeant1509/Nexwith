@@ -7,7 +7,7 @@ const files = [
   'nexwith-logo.png', 'nexwith-symbol.svg', 'icon.png',
   'assets/studio.woff', 'assets/studio-bold.woff', 'assets/editorial.woff',
   'assets/inter-LICENSE.txt', 'assets/playfair-display-LICENSE.txt', 'assets/nexwith-glass.webp',
-  'assets/nirnay.webp', 'assets/bharatforge.webp', 'assets/restaurant.webp'
+  'assets/nirnay.webp', 'assets/bharatforge.webp', 'assets/restaurant.webp', 'assets/jaiswal-medical-store.webp'
 ];
 await rm('dist', {recursive: true, force: true});
 await mkdir('dist/assets', {recursive: true});
