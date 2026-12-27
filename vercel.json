@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nexwith\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://nexwith.in/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
