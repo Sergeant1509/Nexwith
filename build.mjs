@@ -1,7 +1,7 @@
 // Publish only the files used by the website, never the rules, tests or development files.
 import { mkdir, copyFile, rm } from 'node:fs/promises';
 const files = [
-  'index.html', 'careers.html', 'restaurant-management.html', 'admin.html',
+  'index.html', 'products.html', 'products.css', 'careers.html', 'restaurant-management.html', 'admin.html',
   'styles.css', 'admin.css', 'script.js', 'restaurant.js', 'work-with-us.js',
   'admin.js', 'application-fields.mjs', 'export-tools.mjs',
   'nexwith-logo.png', 'nexwith-symbol.svg', 'icon.png',
