@@ -30,15 +30,22 @@ test('Careers input limits and all published roles match deployment rules', () =
   const roles = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map(m => decode(m[1]));
   const links = [...html.matchAll(/data-role="([^"]+)"/g)].map(m => decode(m[1]));
   const pairs = [...rules.matchAll(/a.role == '([^']+)' && a.roleKey == '([^']+)'/g)].map(m => m.slice(1));
-  assert.equal(new Set(roles).size, 8);
+  assert.equal(new Set(roles).size, 9);
   assert.deepEqual(roles, links);
   assert.deepEqual(pairs, roles.map(role => [role, role.toLowerCase().replace(/[^a-z0-9]+/g, '-')]));
   const module = readFileSync(new URL('../work-with-us.js',import.meta.url),'utf8');
-  for (const [field, value] of Object.entries({workMode:'Remote', duration:'3 months', compensation:'Unpaid'})) {
+  for (const [field, value] of Object.entries({workMode:'Remote', duration:'3 months'})) {
     assert.ok(module.includes(field + ': "' + value + '"'));
     assert.ok(rules.includes('a.' + field + " == '" + value + "'"));
   }
-  assert.doesNotMatch(html, /incentives|client outreach|full-time/i);
+  const outreach = 'Business Development & Client Outreach Intern';
+  assert.equal(roles[0], outreach);
+  assert.match(html, /10 openings/i);
+  assert.match(html, /8 unpaid roles/);
+  assert.ok(module.includes('const outreachRole = "' + outreach + '"'));
+  assert.ok(module.includes('compensation: values.role === outreachRole ? "Target-based stipend" : "Unpaid"'));
+  assert.match(rules, /a.roleKey == 'business-development-client-outreach-intern'\s*&& a.compensation == 'Target-based stipend'/);
+  assert.match(rules, /a.compensation == 'Unpaid' && \(\s*\(a.role == 'Frontend Developer Intern'/);
   assert.match(html, /type="checkbox" required/);
 });
 

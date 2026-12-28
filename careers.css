@@ -11,3 +11,12 @@
   #opportunities summary{gap:12px;line-height:1.35}
   #apply-form{padding:20px}
 }
+#business-development{border-left:3px solid var(--blue);padding-left:clamp(15px,2vw,28px)}
+#business-development p:not(.label){margin:0 0 16px;max-width:60ch}
+#business-development h3{font-size:clamp(24px,2.2vw,34px);text-wrap:balance}
+#business-development .outreach-meta{padding-top:10px;color:var(--blue);font-weight:700;font-size:15px}
+#business-development .label{letter-spacing:.07em}
+#business-development .label:before{display:none}
+.project-terms{margin:42px 0 24px;padding-top:32px;border-top:1px solid var(--line)}
+.project-terms p{margin-top:8px}
+#role-terms{color:var(--ink);margin-top:-6px}
