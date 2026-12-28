@@ -34,18 +34,19 @@ test('Careers input limits and all published roles match deployment rules', () =
   assert.deepEqual(roles, links);
   assert.deepEqual(pairs, roles.map(role => [role, role.toLowerCase().replace(/[^a-z0-9]+/g, '-')]));
   const module = readFileSync(new URL('../work-with-us.js',import.meta.url),'utf8');
-  for (const [field, value] of Object.entries({workMode:'Remote', duration:'3 months'})) {
-    assert.ok(module.includes(field + ': "' + value + '"'));
-    assert.ok(rules.includes('a.' + field + " == '" + value + "'"));
-  }
+  assert.ok(module.includes('workMode: "Remote"'));
+  assert.ok(rules.includes("a.workMode == 'Remote'"));
+  assert.match(html, /Remote · 6 months · Flexible hours/);
+  assert.match(html, /8 unpaid roles · 1 opening each · 3 months/);
+  assert.ok(module.includes('duration: values.role === outreachRole ? "6 months" : "3 months"'));
   const outreach = 'Business Development & Client Outreach Intern';
   assert.equal(roles[0], outreach);
   assert.match(html, /10 openings/i);
   assert.match(html, /8 unpaid roles/);
   assert.ok(module.includes('const outreachRole = "' + outreach + '"'));
   assert.ok(module.includes('compensation: values.role === outreachRole ? "Target-based stipend" : "Unpaid"'));
-  assert.match(rules, /a.roleKey == 'business-development-client-outreach-intern'\s*&& a.compensation == 'Target-based stipend'/);
-  assert.match(rules, /a.compensation == 'Unpaid' && \(\s*\(a.role == 'Frontend Developer Intern'/);
+  assert.match(rules, /a.roleKey == 'business-development-client-outreach-intern'\s*&& a.compensation == 'Target-based stipend' && a.duration == '6 months'/);
+  assert.match(rules, /a.compensation == 'Unpaid' && a.duration == '3 months' && \(\s*\(a.role == 'Frontend Developer Intern'/);
   assert.match(html, /type="checkbox" required/);
 });
 

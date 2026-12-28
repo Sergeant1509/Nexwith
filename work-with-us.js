@@ -104,11 +104,11 @@ function describeRole() {
   if (displayedRole !== role.value) termsCheckbox.checked = false;
   displayedRole = role.value;
   const outreach = role.value === outreachRole;
-  terms.textContent = !role.value ? "Select a role to see its stipend terms."
-    : outreach ? "10 openings · Target-based stipend. There is no fixed monthly pay. The payout may be ₹0 if you don’t meet the qualifying targets."
-    : "1 opening · Unpaid project internship · 5–8 hours per week.";
+  terms.textContent = !role.value ? "Select a role to see its duration and stipend terms."
+    : outreach ? "10 openings · 6 months · Target-based stipend. There is no fixed monthly pay. The payout may be ₹0 if you don’t meet the qualifying targets."
+    : "1 opening · 3 months · Unpaid project internship · 5–8 hours per week.";
   confirmation.textContent = !role.value ? "I understand the stipend terms for my selected role and that employment is not guaranteed."
-    : outreach ? "I understand I may earn ₹0 if I miss the targets. There is no fixed stipend or guaranteed job."
+    : outreach ? "I understand this six-month internship has no fixed stipend or guaranteed job. I may earn ₹0 if I miss the targets."
     : "I understand this internship is unpaid and does not guarantee a job.";
   document.querySelector("#app-about").placeholder = outreach
     ? "How would you start a conversation with a business owner and follow up?"
@@ -161,7 +161,7 @@ form?.addEventListener("submit", async event => {
     role: values.role,
     roleKey: values.role.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     workMode: "Remote",
-    duration: "3 months",
+    duration: values.role === outreachRole ? "6 months" : "3 months",
     compensation: values.role === outreachRole ? "Target-based stipend" : "Unpaid",
     availability: values.availability,
     about: values.about.trim(),

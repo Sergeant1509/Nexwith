@@ -31,8 +31,8 @@ service cloud.firestore {
         && a.createdAt == request.time
         && (
           (a.role == 'Business Development & Client Outreach Intern' && a.roleKey == 'business-development-client-outreach-intern'
-            && a.compensation == 'Target-based stipend')
-          || (a.compensation == 'Unpaid' && (
+            && a.compensation == 'Target-based stipend' && a.duration == '6 months')
+          || (a.compensation == 'Unpaid' && a.duration == '3 months' && (
             (a.role == 'Frontend Developer Intern' && a.roleKey == 'frontend-developer-intern')
             || (a.role == 'Backend Developer Intern' && a.roleKey == 'backend-developer-intern')
             || (a.role == 'UI/UX Designer Intern' && a.roleKey == 'ui-ux-designer-intern')
@@ -43,7 +43,7 @@ service cloud.firestore {
             || (a.role == 'Market Research & Business Strategy Intern' && a.roleKey == 'market-research-business-strategy-intern')
           ))
         )
-        && a.workMode == 'Remote' && a.duration == '3 months'
+        && a.workMode == 'Remote'
         && a.availability in ['Part-time / alongside studies', 'Flexible remote hours']
         && textField(a.name, 100) && textField(a.city, 100)
         && textField(a.education, 250) && textField(a.about, 3000)
