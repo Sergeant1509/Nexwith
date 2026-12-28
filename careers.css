@@ -1,0 +1,13 @@
+#opportunities section + section{margin-top:36px}
+#opportunities h3.label{margin-bottom:0}
+#opportunities summary{padding:18px 0}
+#opportunities details p{padding:0 0 18px;max-width:56ch}
+#opportunities strong{color:var(--ink)}
+#opportunities .checks{margin:20px 0}
+#apply-form{grid-template-columns:minmax(0,1fr)}
+#app-role{max-width:100%;text-overflow:ellipsis}
+@media(max-width:640px){
+  #opportunities section + section{margin-top:28px}
+  #opportunities summary{gap:12px;line-height:1.35}
+  #apply-form{padding:20px}
+}

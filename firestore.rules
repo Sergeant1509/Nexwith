@@ -29,11 +29,19 @@ service cloud.firestore {
       ];
       return a.keys().hasOnly(fields) && a.keys().hasAll(fields)
         && a.createdAt == request.time
-        && a.role == 'Business Development & Client Outreach Intern'
-        && a.roleKey == 'business-development-client-outreach-intern'
+        && (
+          (a.role == 'Frontend Developer Intern' && a.roleKey == 'frontend-developer-intern')
+          || (a.role == 'Backend Developer Intern' && a.roleKey == 'backend-developer-intern')
+          || (a.role == 'UI/UX Designer Intern' && a.roleKey == 'ui-ux-designer-intern')
+          || (a.role == 'Graphic Designer Intern' && a.roleKey == 'graphic-designer-intern')
+          || (a.role == 'Video Editor Intern' && a.roleKey == 'video-editor-intern')
+          || (a.role == 'Social Media Marketing Intern' && a.roleKey == 'social-media-marketing-intern')
+          || (a.role == 'Content Writing & Strategy Intern' && a.roleKey == 'content-writing-strategy-intern')
+          || (a.role == 'Market Research & Business Strategy Intern' && a.roleKey == 'market-research-business-strategy-intern')
+        )
         && a.workMode == 'Remote' && a.duration == '3 months'
-        && a.compensation == 'Performance-based incentives'
-        && a.availability in ['Part-time / alongside studies', 'Flexible remote hours', 'Full-time']
+        && a.compensation == 'Unpaid'
+        && a.availability in ['Part-time / alongside studies', 'Flexible remote hours']
         && textField(a.name, 100) && textField(a.city, 100)
         && textField(a.education, 250) && textField(a.about, 3000)
         && a.email is string && a.email.size() <= 254 && a.email == a.email.lower()

@@ -2,7 +2,7 @@
 import { mkdir, copyFile, readFile, rm } from 'node:fs/promises';
 import { dirname } from 'node:path';
 const files = [
-  'index.html', 'products.html', 'products.css', 'careers.html', 'restaurant-management.html', 'admin.html',
+  'index.html', 'products.html', 'products.css', 'careers.html', 'careers.css', 'restaurant-management.html', 'admin.html',
   'styles.css', 'admin.css', 'script.js', 'restaurant.js', 'work-with-us.js',
   'admin.js', 'application-fields.mjs', 'export-tools.mjs',
   'nexwith-logo.png', 'nexwith-symbol.svg', 'icon.png',

@@ -93,9 +93,18 @@ function showIssuePopup({ title, eyebrow, message, detail, icon = "!" }) {
   if (!dialog.open) dialog.showModal();
 }
 
+function describeRole() {
+  document.querySelector("#about-label").textContent = role.value
+    ? "Why are you interested in the " + role.value + " role?"
+    : "A little about you";
+}
+role.addEventListener("change", describeRole);
+describeRole();
+
 document.querySelectorAll("[data-role]").forEach(link => {
   link.addEventListener("click", () => {
-    if (role) role.value = link.dataset.role;
+    role.value = link.dataset.role;
+    describeRole();
   });
 });
 
@@ -132,7 +141,7 @@ form?.addEventListener("submit", async event => {
     roleKey: values.role.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
     workMode: "Remote",
     duration: "3 months",
-    compensation: "Performance-based incentives",
+    compensation: "Unpaid",
     availability: values.availability,
     about: values.about.trim(),
     resumeLink: safeLink(values.resumeLink, true),
@@ -154,17 +163,18 @@ form?.addEventListener("submit", async event => {
     await setDoc(doc(db, "applications", applicationId), application);
     const applicantName = application.name;
     form.reset();
+    describeRole();
     if (note) note.textContent = "Application submitted successfully. The Nexwith team will review your details.";
     showSuccessPopup(applicantName);
   } catch (error) {
-    if (note) note.textContent = "Please check your application or contact contact@nexwith.in.";
+    if (note) note.textContent = "Please check your application or email contact@nexwith.in.";
 
     if (error?.code === "permission-denied") {
       showIssuePopup({
         eyebrow: "NEXWITH / APPLICATION CHECK",
         title: "Check your application",
         message: "Check your details and links. We can only accept one application per email for this position.",
-        detail: "If this is your first application for this role and the issue continues, contact contact@nexwith.in.",
+        detail: "If this is your first application for this role and the issue continues, email contact@nexwith.in.",
         icon: "↗"
       });
     } else {

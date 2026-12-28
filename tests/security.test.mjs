@@ -18,16 +18,28 @@ test('only HTTPS portfolio links and approved résumé hosts can be opened', () 
   assert.ok(!validEmail('test@example.org\nbcc:test@example.com'));
 });
 
-test('Careers input limits and the published role match deployment rules', () => {
+test('Careers input limits and all published roles match deployment rules', () => {
   const html = readFileSync(new URL('../careers.html',import.meta.url),'utf8');
   const rules = readFileSync(new URL('../firestore.rules',import.meta.url),'utf8');
   for (const [key, limit] of Object.entries(limits)) {
     assert.ok(html.includes('name="'+key+'" maxlength="'+limit+'"'));
     assert.ok(rules.includes("'"+key+"'"));
   }
-  const role = html.match(/id="app-role"[^>]*>\s*<option>([^<]+)/)[1].replace('&amp;', '&');
-  assert.ok(rules.includes("a.role == '"+role+"'"));
-  assert.ok(rules.includes("a.roleKey == '"+role.toLowerCase().replace(/[^a-z0-9]+/g,'-')+"'"));
+  const decode = s => s.replaceAll('&amp;', '&');
+  const select = html.match(/id="app-role"[^>]*>([\s\S]+?)<\/select>/)[1];
+  const roles = [...select.matchAll(/<option>([^<]+)<\/option>/g)].map(m => decode(m[1]));
+  const links = [...html.matchAll(/data-role="([^"]+)"/g)].map(m => decode(m[1]));
+  const pairs = [...rules.matchAll(/a.role == '([^']+)' && a.roleKey == '([^']+)'/g)].map(m => m.slice(1));
+  assert.equal(new Set(roles).size, 8);
+  assert.deepEqual(roles, links);
+  assert.deepEqual(pairs, roles.map(role => [role, role.toLowerCase().replace(/[^a-z0-9]+/g, '-')]));
+  const module = readFileSync(new URL('../work-with-us.js',import.meta.url),'utf8');
+  for (const [field, value] of Object.entries({workMode:'Remote', duration:'3 months', compensation:'Unpaid'})) {
+    assert.ok(module.includes(field + ': "' + value + '"'));
+    assert.ok(rules.includes('a.' + field + " == '" + value + "'"));
+  }
+  assert.doesNotMatch(html, /incentives|client outreach|full-time/i);
+  assert.match(html, /type="checkbox" required/);
 });
 
 const rows = [['City','Notes','Phone'],['लखनऊ','"Line 1"\nLine 2','+919999999999'],['=1+2','  @test','\t=SUM(1)']];
