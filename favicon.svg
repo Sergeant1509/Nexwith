@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="62 18 370 370" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="31 -13 432 432" role="img" aria-labelledby="title">
   <title id="title">Nexwith symbol</title>
+  <rect x="31" y="-13" width="432" height="432" fill="#fff"/>
   <defs>
     <linearGradient id="mainBlue" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#0739B8"/>
