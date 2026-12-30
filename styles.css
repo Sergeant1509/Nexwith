@@ -81,8 +81,6 @@ p,.description{color:var(--muted)}
 .hero h1{font-size:clamp(46px,6.35vw,96px)}
 h1 span,h2 em{font:italic 400 1.045em/1.06 Editorial,Georgia,serif;letter-spacing:-.032em;color:var(--blue)}
 .sculpture{width:109%;margin-left:-3%;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 7% 95%,transparent),linear-gradient(0deg,transparent,#000 4% 96%,transparent);mask-composite:intersect}
-.sculpture img{animation:arrival .85s cubic-bezier(.2,.75,.26,1) both}
-@keyframes arrival{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .lede{font-size:clamp(17px,1.32vw,21px);line-height:1.56;letter-spacing:-.025em;max-width:43ch;text-wrap:pretty}
 .hero-copy{position:relative;z-index:1}
 .hero-copy .lede{max-width:min(94%,46ch)}

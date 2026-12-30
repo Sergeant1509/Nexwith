@@ -1,8 +1,12 @@
 // Publish only the files used by the website, never the rules, tests or development files.
-import { mkdir, copyFile, readFile, rm } from 'node:fs/promises';
+import { mkdir, copyFile, readFile, writeFile, rm } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { addSearchData, sitemap } from './seo.mjs';
+
+const publicPages = ['index.html', 'products.html', 'restaurant-management.html', 'careers.html'];
+const templates = [...publicPages, 'admin.html', '404.html', 'sitemap.html', 'robots.html'];
 const files = [
-  'index.html', 'products.html', 'products.css', 'careers.html', 'careers.css', 'restaurant-management.html', 'admin.html',
+  'products.css', 'careers.css', 'utility.css', 'robots.txt',
   'styles.css', 'admin.css', 'script.js', 'restaurant.js', 'work-with-us.js',
   'admin.js', 'application-fields.mjs', 'export-tools.mjs',
   'nexwith-logo.png', 'nexwith-symbol.svg', 'icon.png',
@@ -16,11 +20,22 @@ await Promise.all(files.map(name => copyFile(name, 'dist/' + name)));
 
 // Hosting serves these .html files at extensionless paths, including on reload.
 const pages = new Map();
-for (const file of files.filter(name => name.endsWith('.html'))) {
-  const html = await readFile(file, 'utf8');
+const canonicalPaths = [];
+for (const file of templates) {
+  let html = await readFile(file, 'utf8');
   const base = file === 'index.html' ? '/' : '/' + file.slice(0, -5);
+  if (publicPages.includes(file)) {
+    canonicalPaths.push(base);
+    html = addSearchData(base, html);
+  }
+  if (file === 'robots.html') {
+    const rules = await readFile('robots.txt', 'utf8');
+    html = html.replace('<!-- robots.txt -->', () => rules.replaceAll('&', '&amp;').replaceAll('<', '&lt;'));
+  }
+  await writeFile('dist/' + file, html);
   pages.set(base, html);
 }
+await writeFile('dist/sitemap.xml', sitemap(canonicalPaths));
 const paths = new Set(pages.keys());
 for (const [base, html] of pages) {
   for (const [, route] of html.matchAll(/ data-route="([^"]+)"/g)) {

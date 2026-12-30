@@ -14,6 +14,10 @@ Nexwith's public website uses static HTML, CSS and JavaScript. Firebase Hosting 
 
 Use paths like `/services` and `/careers/apply` in links. Set `data-route` on the destination section and keep its original `id` so existing bookmarks still work. The build generates an HTML file for each section path and checks internal links. Keep asset URLs root-relative so they work at nested paths.
 
+## Search and utility pages
+
+The build uses `publicPages` in `build.mjs` for the XML sitemap and `seo.mjs` for structured data. Section URLs share the parent document and canonical URL. Update `sitemap.html` when routes change. Its direct URL is `/sitemap`. The `/robots` page displays the current `/robots.txt`. Keep these pages and the 404 out of public menus. Firebase serves `dist/404.html` for missing paths with status 404. Keep its assets root-relative.
+
 ## Feedback and testimonials
 
 Share [the feedback form](https://nexwith.in/feedback) with clients. English, Hinglish and Hindi in Roman script are available. The form prepares an email to Nexwith. Clients choose whether to allow publication. Feedback is never published automatically.
@@ -22,7 +26,7 @@ After confirming consent and wording, add an object with the three string fields
 
 ## Preview and checks
 
-Run `node --test tests/security.test.mjs` and `node build.mjs` with Node 22 or later. Deploy the generated `dist/` directory with clean URLs enabled. Use `npx vercel dev` to emulate clean URLs and headers. Check phone and desktop layouts, project dialogs, pricing selection, the restaurant questionnaire and the Careers form. Use a test Firebase project for submission tests.
+Run `node --test` from the repository root with Node 22 or later. The SEO tests run the build. To preview the generated `dist/` with clean URLs, headers and the custom 404, use `npx firebase-tools emulators:start --only hosting --project demo-nexwith`. Deploy only Hosting with `npx firebase-tools deploy --only hosting --project nexwith` after signing in. The Firebase predeploy hook runs `node build.mjs` automatically. Check phone and desktop layouts, project dialogs, pricing selection, the restaurant questionnaire and the Careers form. Use a test Firebase project for submission tests.
 
 Enquiry buttons prepare messages for email or WhatsApp. Visitors send them in their chosen app. No lead storage or automatic sending is configured for these enquiries.
 

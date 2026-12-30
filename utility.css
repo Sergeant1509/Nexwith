@@ -1,0 +1,33 @@
+/* Direct-access pages use the same type, spacing and colours as the studio. */
+.nav-shell .text-link{gap:6px}
+.nav-shell .text-link::after,.directory nav a::after{
+  content:"";width:12px;height:12px;flex:none;
+  background:linear-gradient(var(--blue),var(--blue)) right top/10px 1.5px,
+             linear-gradient(var(--blue),var(--blue)) right top/1.5px 10px,
+             linear-gradient(135deg,transparent 45%,var(--blue) 45% 55%,transparent 55%);
+  background-repeat:no-repeat;
+}
+.lost{
+  min-height:calc(100svh - var(--bar));
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding-block:24px max(48px,10svh);text-align:center;
+}
+.orbit{width:min(100%,740px,90svh);height:auto;color:var(--blue);overflow:visible}
+.lost h1,.directory h1{font-size:clamp(37px,5vw,78px);margin:12px 0 20px}
+.lost .lede{max-width:42ch;text-wrap:balance}
+.lost .btn{margin-top:30px}
+@media (prefers-reduced-motion:no-preference){
+  .trail{animation:trace 3s linear}
+  .plane{animation:drift 2.3s ease-in-out 2}
+  @keyframes trace{from{stroke-dashoffset:98}to{stroke-dashoffset:0}}
+  @keyframes drift{50%{transform:translate(5px,-6px)}}
+}
+.directory{padding-block:var(--space)}
+.directory h1{margin-bottom:clamp(40px,6vw,80px)}
+.directory nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:40px 3%}
+.directory h2{font-size:25px;border-top:2px solid var(--blue);padding-block:24px 18px}
+.directory nav a{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 0}
+.directory li{border-bottom:1px solid var(--line)}
+.directory li a{color:var(--muted)}
+.directory nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.directory pre{background:var(--pale);padding:clamp(16px,4vw,48px);font:clamp(14px,1.6vw,20px)/1.7 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
