@@ -10,6 +10,7 @@ const files = [
   'styles.css', 'admin.css', 'script.js', 'restaurant.js', 'work-with-us.js',
   'admin.js', 'application-fields.mjs', 'export-tools.mjs',
   'nexwith-logo.png', 'nexwith-symbol.svg', 'icon.png',
+  'favicon.ico', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png',
   'assets/studio.woff', 'assets/studio-bold.woff', 'assets/editorial.woff',
   'assets/inter-LICENSE.txt', 'assets/playfair-display-LICENSE.txt', 'assets/nexwith-glass.webp',
   'assets/nirnay.webp', 'assets/bharatforge.webp', 'assets/restaurant.webp', 'assets/jaiswal-medical-store.webp'
