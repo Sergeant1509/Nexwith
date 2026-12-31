@@ -32,6 +32,7 @@ test('metadata and structured data agree across each page and its section copies
     descriptions.add(html.match(/<meta name="description" content="([^"]+)"/)[1]);
     const json = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     const graph = json['@graph'];
+    assert.equal(graph.find(o => o['@type'] === 'Organization').logo, origin + '/favicon.png');
     assert.equal(graph.find(o => o['@type'] === 'Organization').url, origin + '/');
     assert.equal(graph.find(o => o['@id'] === url + '#page').url, url);
     if (path !== '/') {
@@ -56,4 +57,14 @@ test('utility pages have no incoming site links and stay out of the index', () =
   }
   assert.match(page('/404'), /href="\/">[\s\S]*Back to home/);
   assert.doesNotMatch(page('/404'), /(?:href|src)="(?![\/#])/);
+});
+
+test('every template uses the same square brand image and visible name', () => {
+  for (const path of [...publicPaths, '/404', '/robots', '/sitemap', '/admin']) {
+    const html = page(path);
+    assert.match(html, /href="\/brand\.css/);
+    assert.match(html, /rel="icon" href="\/favicon.png" type="image\/png" sizes="192x192"/);
+    assert.match(html, /class="nexwith-brand"><img src="\/favicon.png" width="192" height="192" alt="">Nexwith<\/span>/);
+    assert.doesNotMatch(html, /nexwith-logo\.png/);
+  }
 });

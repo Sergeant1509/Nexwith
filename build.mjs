@@ -7,7 +7,7 @@ const publicPages = ['index.html', 'products.html', 'restaurant-management.html'
 const templates = [...publicPages, 'admin.html', '404.html', 'sitemap.html', 'robots.html'];
 const files = [
   'products.css', 'careers.css', 'utility.css', 'robots.txt',
-  'styles.css', 'admin.css', 'script.js', 'restaurant.js', 'work-with-us.js',
+  'brand.css', 'styles.css', 'admin.css', 'script.js', 'restaurant.js', 'work-with-us.js',
   'admin.js', 'application-fields.mjs', 'export-tools.mjs',
   'nexwith-logo.png', 'nexwith-symbol.svg', 'icon.png',
   'favicon.ico', 'favicon.svg', 'favicon.png', 'apple-touch-icon.png',

@@ -1,0 +1,29 @@
+/* Keep the square symbol separate from the visible company name. */
+.nexwith-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .2em;
+  vertical-align: middle;
+  color: #091226;
+  font: 700 28px/1 Studio, Arial, sans-serif;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.nexwith-brand img {
+  width: 1.45em;
+  height: 1.45em;
+  flex: none;
+  object-fit: contain;
+}
+.brand .nexwith-brand { font-size: 21px }
+.login-card .nexwith-brand { margin-bottom: 27px }
+@media (max-width: 1000px) {
+  .nexwith-brand { font-size: 24px }
+}
+@media (max-width: 480px) {
+  .nexwith-brand { font-size: 21px }
+  .brand .nexwith-brand { font-size: 17px }
+}
+@media (max-width: 360px) {
+  .nexwith-brand { font-size: 18px }
+}
