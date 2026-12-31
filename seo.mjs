@@ -5,7 +5,7 @@ const website = { '@id': origin + '/#website' };
 
 const agency = {
   ...organization, '@type': 'Organization', name: 'Nexwith', url: origin + '/',
-  logo: origin + '/favicon.png',
+  logo: origin + '/nexwith-logo.png',
   email: 'contact@nexwith.in', telephone: '+916306799173',
   address: {
     '@type': 'PostalAddress', addressLocality: 'Lucknow',
